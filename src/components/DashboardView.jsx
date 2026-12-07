@@ -91,29 +91,29 @@ export default function DashboardView({
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
             <button
               type="button"
               onClick={() => onNavigate('theory')}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-rose-800 shadow-sm transition hover:bg-amber-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-rose-800 shadow-sm transition hover:bg-amber-50 sm:w-auto"
             >
-              <BookMarked className="h-4 w-4" />
+              <BookMarked className="h-4 w-4 shrink-0" />
               Học Lý thuyết trọng tâm
             </button>
             <button
               type="button"
               onClick={() => onNavigate('practice')}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-white/15 px-4 py-3 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/25"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/15 px-4 py-3 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/25 sm:w-auto"
             >
-              <BookOpen className="h-4 w-4" />
+              <BookOpen className="h-4 w-4 shrink-0" />
               Luyện theo Chương
             </button>
             <button
               type="button"
               onClick={() => onNavigate('exam')}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20 sm:w-auto"
             >
-              <ClipboardCheck className="h-4 w-4" />
+              <ClipboardCheck className="h-4 w-4 shrink-0" />
               Thi thử thực chiến
             </button>
           </div>
@@ -125,7 +125,7 @@ export default function DashboardView({
         <button
           type="button"
           onClick={() => onNavigate('theory')}
-          className="rounded-2xl border border-stone-200 bg-white p-4 text-left shadow-xs transition hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-800 sm:p-5"
+          className="col-span-2 rounded-2xl border border-stone-200 bg-white p-4 text-left shadow-xs transition hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-800 sm:p-5 md:col-span-1"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-stone-500 dark:text-slate-400">
@@ -356,8 +356,8 @@ export default function DashboardView({
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[600px] text-left text-sm">
+          <div className="thin-scrollbar overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
               <thead>
                 <tr className="border-b border-stone-200 text-xs font-bold text-stone-500 uppercase dark:border-slate-800 dark:text-slate-400">
                   <th className="py-2.5 pr-3">Thời gian</th>

@@ -393,9 +393,9 @@ export default function TheoryView({
 
   // Nội dung cây mục lục dùng chung cho Desktop Sidebar & Mobile Drawer
   const renderSidebarTree = () => (
-    <div className="flex h-full flex-col">
-      {/* Thanh tìm kiếm nhanh */}
-      <div className="p-4 pb-3">
+    <div className="flex h-full min-h-0 flex-col">
+      {/* Thanh tìm kiếm nhanh + Tiến độ lý thuyết cố định phía trên */}
+      <div className="shrink-0 border-b border-stone-100 p-4 pb-3 dark:border-slate-800/80">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400 dark:text-slate-500" />
           <input
@@ -449,8 +449,8 @@ export default function TheoryView({
         )}
       </div>
 
-      {/* Cây Accordion 3 cấp: Chương -> Mục lớn -> Mục nhỏ */}
-      <div className="flex-1 space-y-2.5 overflow-y-auto px-3 pb-4">
+      {/* Cây Accordion 3 cấp: cuộn độc lập mượt mà */}
+      <div className="thin-scrollbar min-h-0 flex-1 space-y-2.5 overflow-y-auto overscroll-contain px-3 py-3 pr-1.5">
         {filteredTree.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-stone-300 px-4 py-8 text-center dark:border-slate-700">
             <Search className="mx-auto h-6 w-6 text-stone-400 dark:text-slate-500" />
@@ -574,7 +574,7 @@ export default function TheoryView({
                                             {sec.matchCount} khớp
                                           </span>
                                         )}
-                                        <span className="ml-auto text-[10px] font-medium opacity-65">
+                                        <span className="ml-auto shrink-0 rounded bg-stone-100/90 px-1.5 py-0.5 text-[10px] font-semibold text-stone-600 dark:bg-slate-800 dark:text-slate-300">
                                           {qCount} câu
                                         </span>
                                       </div>
@@ -625,28 +625,28 @@ export default function TheoryView({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
             {/* Nút mở mục lục trên mobile/tablet */}
             <button
               type="button"
               onClick={() => setMobileTocOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs font-bold text-stone-700 transition hover:bg-stone-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 lg:hidden"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs font-bold text-stone-700 transition hover:bg-stone-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:w-auto lg:hidden"
             >
               <ListTree className="h-4 w-4 text-rose-600 dark:text-rose-400" />
-              Mục lục ({activeSection.sectionId})
+              Mở Mục lục ({activeSection.sectionId})
             </button>
 
             {/* Nút chuyển chế độ Ôn cấp tốc (Quick Review) */}
             <button
               type="button"
               onClick={() => setQuickReviewMode((prev) => !prev)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
+              className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition sm:w-auto sm:text-sm ${
                 quickReviewMode
                   ? 'border-amber-500 bg-amber-500 text-white shadow-sm shadow-amber-900/15 dark:border-amber-500 dark:bg-amber-600'
                   : 'border-stone-200 bg-white text-stone-700 hover:border-amber-400 hover:bg-amber-50/70 hover:text-amber-900 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-amber-600 dark:hover:text-amber-300'
               }`}
             >
-              <Zap className={`h-4 w-4 ${quickReviewMode ? 'fill-current' : 'text-amber-500'}`} />
+              <Zap className={`h-4 w-4 shrink-0 ${quickReviewMode ? 'fill-current' : 'text-amber-500'}`} />
               <span>
                 {quickReviewMode
                   ? 'Đang bật: Ôn cấp tốc (Mốc & Từ khóa)'
@@ -664,8 +664,8 @@ export default function TheoryView({
             className="fixed inset-0 bg-stone-950/60 backdrop-blur-xs"
             onClick={() => setMobileTocOpen(false)}
           />
-          <aside className="relative z-10 flex h-full w-[88%] max-w-sm flex-col border-r border-stone-200 bg-[#faf8f5] shadow-2xl dark:border-slate-800 dark:bg-[#0f1420]">
-            <div className="flex items-center justify-between border-b border-stone-200 px-4 py-3.5 dark:border-slate-800">
+          <aside className="relative z-10 flex h-dvh max-h-dvh w-[88%] max-w-sm flex-col overflow-hidden border-r border-stone-200 bg-[#faf8f5] shadow-2xl dark:border-slate-800 dark:bg-[#0f1420]">
+            <div className="flex shrink-0 items-center justify-between border-b border-stone-200 px-4 py-3.5 dark:border-slate-800">
               <div className="flex items-center gap-2">
                 <ListTree className="h-4 w-4 text-rose-700 dark:text-rose-400" />
                 <span className="font-academic text-sm font-bold text-stone-900 dark:text-white">
@@ -675,27 +675,26 @@ export default function TheoryView({
               <button
                 type="button"
                 onClick={() => setMobileTocOpen(false)}
+                aria-label="Đóng mục lục"
                 className="rounded-lg p-1.5 text-stone-500 transition hover:bg-stone-200 hover:text-stone-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="min-h-0 flex-1">{renderSidebarTree()}</div>
+            <div className="min-h-0 flex-1 overflow-hidden">{renderSidebarTree()}</div>
           </aside>
         </div>
       )}
 
       {/* Main 2-Column Layout */}
       <div className="grid items-start gap-6 lg:grid-cols-12">
-        {/* Cột trái: Mục lục cây 3 cấp (Sticky trên Desktop) */}
-        <aside className="hidden lg:sticky lg:top-24 lg:col-span-4 lg:block">
-          <div className="flex max-h-[calc(100vh-7.5rem)] flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            {renderSidebarTree()}
-          </div>
+        {/* Cột trái: Mục lục cây 3 cấp (Sticky + Fixed Viewport Height để cuộn độc lập trên Desktop) */}
+        <aside className="hidden rounded-3xl border border-stone-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-20 lg:col-span-4 lg:flex lg:h-[calc(100vh-6rem)] lg:flex-col lg:overflow-hidden">
+          {renderSidebarTree()}
         </aside>
 
         {/* Cột phải: Nội dung chi tiết */}
-        <div className="space-y-5 lg:col-span-8">
+        <div className="min-w-0 space-y-5 lg:col-span-8">
           {/* Breadcrumb + Quick Hierarchy Toggles */}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-stone-200 bg-white px-4 py-3 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <nav
@@ -834,10 +833,10 @@ export default function TheoryView({
               </button>
             </div>
 
-            <h2 className="font-academic mt-3 text-xl leading-snug font-bold text-stone-900 dark:text-white sm:text-2xl">
+            <h2 className="font-academic mt-3 break-words text-xl leading-snug font-bold text-stone-900 dark:text-white sm:text-2xl">
               {activeSection.sectionTitle}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-slate-300">
+            <p className="mt-2 break-words text-sm leading-relaxed text-stone-600 dark:text-slate-300">
               <RichText text={activeSection.summary} highlightQuery={searchQuery} />
             </p>
 
@@ -848,12 +847,12 @@ export default function TheoryView({
                   <a
                     key={topic.id}
                     href={`#${topic.id}`}
-                    className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 text-[11px] font-semibold text-stone-700 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:border-rose-700 dark:hover:text-rose-300"
+                    className="inline-flex max-w-full items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 text-[11px] font-semibold text-stone-700 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:border-rose-700 dark:hover:text-rose-300"
                   >
-                    <span className="font-extrabold text-rose-700 dark:text-rose-400">
+                    <span className="shrink-0 font-extrabold text-rose-700 dark:text-rose-400">
                       {idx + 1}.
                     </span>
-                    <span className="max-w-[230px] truncate">{topic.heading}</span>
+                    <span className="truncate sm:max-w-[240px]">{topic.heading}</span>
                   </a>
                 ))}
               </div>
@@ -891,22 +890,22 @@ export default function TheoryView({
                   <article
                     key={topic.id}
                     id={topic.id}
-                    className={`scroll-mt-24 rounded-2xl border bg-white p-4 shadow-xs transition dark:bg-slate-900 sm:p-5 ${
+                    className={`scroll-mt-32 rounded-2xl border bg-white p-4 shadow-xs transition dark:bg-slate-900 sm:p-5 md:scroll-mt-24 ${
                       isTopicMatched
                         ? 'border-amber-400 ring-2 ring-amber-400/20 dark:border-amber-500'
                         : 'border-stone-200 dark:border-slate-800'
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
-                      <h3 className="flex items-center gap-2 text-base font-bold text-stone-900 dark:text-white">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-xs font-extrabold text-amber-900 dark:bg-amber-950/70 dark:text-amber-300">
+                      <h3 className="flex min-w-0 flex-1 items-start gap-2 text-base font-bold text-stone-900 dark:text-white">
+                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-xs font-extrabold text-amber-900 dark:bg-amber-950/70 dark:text-amber-300">
                           {idx + 1}
                         </span>
-                        <span>
+                        <span className="min-w-0 break-words">
                           <RichText text={topic.heading} highlightQuery={searchQuery} />
                         </span>
                       </h3>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-800 dark:bg-rose-950/60 dark:text-rose-300">
+                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-800 dark:bg-rose-950/70 dark:text-rose-200">
                         <Calendar className="h-3.5 w-3.5" />
                         {topic.timeline}
                       </span>
@@ -918,10 +917,10 @@ export default function TheoryView({
                         {coreKeywords.map((kw, kwIdx) => (
                           <span
                             key={kwIdx}
-                            className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-semibold text-stone-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                            className="inline-flex max-w-full items-center gap-1 break-words rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-semibold text-stone-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                           >
-                            <Sparkles className="h-3 w-3 text-amber-500" />
-                            {highlightPlain(kw, searchQuery)}
+                            <Sparkles className="h-3 w-3 shrink-0 text-amber-500" />
+                            <span className="break-words">{highlightPlain(kw, searchQuery)}</span>
                           </span>
                         ))}
                       </div>
@@ -929,9 +928,9 @@ export default function TheoryView({
 
                     {/* Trích dẫn tóm gọn */}
                     {topic.quotes?.length > 0 && (
-                      <div className="mt-3 space-y-1.5 border-l-2 border-rose-400 pl-3 text-xs italic text-stone-600 dark:border-rose-600 dark:text-slate-300">
+                      <div className="mt-3 space-y-1.5 border-l-2 border-rose-500 pl-3 text-xs italic text-stone-800 dark:border-rose-400 dark:text-rose-100">
                         {topic.quotes.map((q, qIdx) => (
-                          <p key={qIdx}>
+                          <p key={qIdx} className="break-words">
                             <RichText text={q} highlightQuery={searchQuery} />
                           </p>
                         ))}
@@ -940,14 +939,14 @@ export default function TheoryView({
 
                     {/* Bẫy đề thi ngắn gọn */}
                     {topic.examTips?.length > 0 && (
-                      <div className="mt-3 rounded-xl border border-amber-300/90 bg-amber-50/90 px-3.5 py-2.5 dark:border-amber-700/60 dark:bg-amber-950/35">
-                        <div className="flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide text-amber-900 uppercase dark:text-amber-300">
+                      <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 dark:border-amber-700/70 dark:bg-amber-950/50">
+                        <div className="flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide text-amber-950 uppercase dark:text-amber-200">
                           <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
                           <span>Lưu ý dễ nhầm khi thi</span>
                         </div>
-                        <ul className="mt-1 space-y-1 text-xs leading-relaxed text-amber-950 dark:text-amber-100/90">
+                        <ul className="mt-1 space-y-1 text-xs leading-relaxed text-amber-950 dark:text-amber-100">
                           {topic.examTips.map((tip, tIdx) => (
-                            <li key={tIdx}>
+                            <li key={tIdx} className="break-words">
                               <RichText text={tip} highlightQuery={searchQuery} />
                             </li>
                           ))}
@@ -963,7 +962,7 @@ export default function TheoryView({
                 <article
                   key={topic.id}
                   id={topic.id}
-                  className={`scroll-mt-24 rounded-3xl border bg-white p-5 shadow-xs transition dark:bg-slate-900 sm:p-6 ${
+                  className={`scroll-mt-32 rounded-3xl border bg-white p-5 shadow-xs transition dark:bg-slate-900 sm:p-6 md:scroll-mt-24 ${
                     isTopicMatched
                       ? 'border-amber-400 ring-2 ring-amber-400/20 dark:border-amber-500'
                       : 'border-stone-200 dark:border-slate-800'
@@ -971,16 +970,16 @@ export default function TheoryView({
                 >
                   {/* Tiêu đề Topic + Badge Mốc thời gian */}
                   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-100 pb-3.5 dark:border-slate-800">
-                    <div className="flex items-start gap-2.5">
+                    <div className="flex min-w-0 flex-1 items-start gap-2.5">
                       <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-xs font-extrabold text-rose-800 dark:bg-rose-950/70 dark:text-rose-300">
                         {idx + 1}
                       </span>
-                      <h3 className="font-academic text-base leading-snug font-bold text-stone-900 dark:text-white sm:text-lg">
+                      <h3 className="font-academic break-words text-base leading-snug font-bold text-stone-900 dark:text-white sm:text-lg">
                         <RichText text={topic.heading} highlightQuery={searchQuery} />
                       </h3>
                     </div>
 
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-rose-200/80 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-300">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-rose-200/90 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/70 dark:text-rose-200">
                       <Calendar className="h-3.5 w-3.5" />
                       {topic.timeline}
                     </span>
@@ -991,10 +990,10 @@ export default function TheoryView({
                     {topic.keyPoints.map((kp, kpIdx) => (
                       <li
                         key={kpIdx}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-stone-700 dark:text-slate-300"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-stone-700 dark:text-slate-200"
                       >
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-600 dark:bg-rose-400" />
-                        <span>
+                        <span className="min-w-0 flex-1 break-words">
                           <RichText text={kp} highlightQuery={searchQuery} />
                         </span>
                       </li>
@@ -1003,15 +1002,15 @@ export default function TheoryView({
 
                   {/* Khung trích dẫn văn kiện / khẩu hiệu (quotes) */}
                   {topic.quotes?.length > 0 && (
-                    <div className="mt-4 space-y-2 rounded-2xl border border-rose-200/70 border-l-4 border-l-rose-700 bg-rose-50/45 p-4 dark:border-rose-900/50 dark:border-l-rose-500 dark:bg-rose-950/25">
-                      <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-rose-800 uppercase dark:text-rose-300">
-                        <Quote className="h-3.5 w-3.5" />
+                    <div className="mt-4 space-y-2 rounded-2xl border border-rose-200 border-l-4 border-l-rose-700 bg-rose-50/70 p-4 dark:border-rose-900/70 dark:border-l-rose-400 dark:bg-rose-950/35">
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-rose-900 uppercase dark:text-rose-200">
+                        <Quote className="h-3.5 w-3.5 shrink-0" />
                         <span>Trích dẫn văn kiện / Khẩu hiệu tiêu biểu</span>
                       </div>
                       {topic.quotes.map((quote, qIdx) => (
                         <blockquote
                           key={qIdx}
-                          className="font-academic text-sm leading-relaxed italic text-stone-800 dark:text-slate-100"
+                          className="font-academic break-words text-sm leading-relaxed italic text-stone-900 dark:text-rose-50"
                         >
                           <RichText text={quote} highlightQuery={searchQuery} />
                         </blockquote>
@@ -1021,16 +1020,16 @@ export default function TheoryView({
 
                   {/* Hộp cảnh báo "Lưu ý dễ nhầm khi thi" (examTips) */}
                   {topic.examTips?.length > 0 && (
-                    <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50/90 p-4 dark:border-amber-700/60 dark:bg-amber-950/35">
-                      <div className="flex items-center gap-2 text-xs font-extrabold tracking-wide text-amber-900 uppercase dark:text-amber-300">
+                    <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-700/70 dark:bg-amber-950/50">
+                      <div className="flex items-center gap-2 text-xs font-extrabold tracking-wide text-amber-950 uppercase dark:text-amber-200">
                         <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                         <span>Lưu ý dễ nhầm khi thi</span>
                       </div>
-                      <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-amber-950 dark:text-amber-100/90">
+                      <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-amber-950 dark:text-amber-100">
                         {topic.examTips.map((tip, tIdx) => (
                           <li key={tIdx} className="flex items-start gap-2">
                             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600 dark:bg-amber-400" />
-                            <span>
+                            <span className="min-w-0 flex-1 break-words">
                               <RichText text={tip} highlightQuery={searchQuery} />
                             </span>
                           </li>
@@ -1045,53 +1044,57 @@ export default function TheoryView({
 
           {/* Khối hành động cuối mục nhỏ: Đánh dấu đã thuộc + Luyện trắc nghiệm trực tiếp */}
           <section className="rounded-3xl border border-stone-200 bg-gradient-to-br from-white via-stone-50/70 to-rose-50/40 p-5 shadow-xs dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-rose-950/20 sm:p-6">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <button
                 type="button"
                 onClick={() => onToggleTheoryMastered(activeSection.sectionId)}
-                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition ${
+                className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 text-center text-sm font-bold transition sm:w-auto ${
                   isCurrentMastered
                     ? 'border-emerald-400 bg-emerald-600 text-white shadow-sm shadow-emerald-900/15 hover:bg-emerald-700'
                     : 'border-stone-300 bg-white text-stone-800 hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-emerald-600 dark:hover:bg-emerald-950/50 dark:hover:text-emerald-300'
                 }`}
               >
-                <CheckCircle2 className="h-4 w-4" />
-                {isCurrentMastered
-                  ? 'Đã nắm vững mục này (Bấm để bỏ đánh dấu)'
-                  : 'Đánh dấu đã thuộc mục này'}
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                <span>
+                  {isCurrentMastered
+                    ? 'Đã nắm vững mục này (Bấm bỏ dấu)'
+                    : 'Đánh dấu đã thuộc mục này'}
+                </span>
               </button>
 
               <button
                 type="button"
                 onClick={handlePracticeCurrentSection}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-700 px-5 py-3 text-sm font-bold text-white shadow-sm shadow-rose-900/20 transition hover:bg-rose-800"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-5 py-3 text-center text-sm font-bold text-white shadow-sm shadow-rose-900/20 transition hover:bg-rose-800 sm:w-auto"
               >
-                <Play className="h-4 w-4 fill-current" />
-                Luyện trắc nghiệm mục này ngay ({sectionQuizCount} câu)
+                <Play className="h-4 w-4 shrink-0 fill-current" />
+                <span>Luyện trắc nghiệm mục này ngay ({sectionQuizCount} câu)</span>
               </button>
             </div>
 
             {/* Phím tắt luyện nhanh theo cấp độ Mục lớn / Toàn Chương */}
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-stone-200/80 pt-3.5 dark:border-slate-800">
+            <div className="mt-4 flex flex-col gap-2 border-t border-stone-200/80 pt-3.5 dark:border-slate-800 sm:flex-row sm:flex-wrap sm:items-center">
               <span className="text-xs font-semibold text-stone-500 dark:text-slate-400">
                 Hoặc mở rộng phạm vi luyện:
               </span>
-              <button
-                type="button"
-                onClick={handlePracticeCurrentMajor}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-bold text-stone-700 transition hover:border-rose-300 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-rose-700 dark:hover:text-rose-300"
-              >
-                <FileText className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
-                Luyện cả mục lớn {activeMajor.id} ({majorQuizCount} câu)
-              </button>
-              <button
-                type="button"
-                onClick={handlePracticeCurrentChapter}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-bold text-stone-700 transition hover:border-rose-300 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-rose-700 dark:hover:text-rose-300"
-              >
-                <BookOpen className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
-                Luyện toàn bộ Chương {activeChapter.chapter} ({chapterQuizCount} câu)
-              </button>
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                <button
+                  type="button"
+                  onClick={handlePracticeCurrentMajor}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-stone-700 transition hover:border-rose-300 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-rose-700 dark:hover:text-rose-300 sm:w-auto sm:py-1.5"
+                >
+                  <FileText className="h-3.5 w-3.5 shrink-0 text-rose-600 dark:text-rose-400" />
+                  <span>Luyện cả mục lớn {activeMajor.id} ({majorQuizCount} câu)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handlePracticeCurrentChapter}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-stone-700 transition hover:border-rose-300 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-rose-700 dark:hover:text-rose-300 sm:w-auto sm:py-1.5"
+                >
+                  <BookOpen className="h-3.5 w-3.5 shrink-0 text-rose-600 dark:text-rose-400" />
+                  <span>Luyện toàn bộ Chương {activeChapter.chapter} ({chapterQuizCount} câu)</span>
+                </button>
+              </div>
             </div>
           </section>
 

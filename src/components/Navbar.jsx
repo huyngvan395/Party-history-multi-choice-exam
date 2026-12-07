@@ -84,7 +84,8 @@ export default function Navbar({
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
-                <span className="whitespace-nowrap">{item.label}</span>
+                <span className="whitespace-nowrap lg:hidden">{item.shortLabel}</span>
+                <span className="hidden whitespace-nowrap lg:inline">{item.label}</span>
                 {item.id === 'review' && wrongCount > 0 && (
                   <span
                     className={`ml-0.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
@@ -113,7 +114,7 @@ export default function Navbar({
       </div>
 
       {/* Mobile Bottom-style Sub-Nav */}
-      <nav className="grid grid-cols-5 border-t border-stone-200/80 bg-white/90 px-1.5 py-1.5 dark:border-slate-800 dark:bg-slate-900/90 md:hidden">
+      <nav className="grid grid-cols-5 gap-0.5 border-t border-stone-200/80 bg-white/95 px-1 py-1.5 dark:border-slate-800 dark:bg-slate-900/95 md:hidden">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -122,10 +123,12 @@ export default function Navbar({
               key={item.id}
               type="button"
               onClick={() => handleSelect(item.id)}
-              className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold transition ${
+              className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-semibold transition sm:text-[11px] ${
                 isActive
                   ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
-                  : 'text-stone-500 hover:text-stone-800 dark:text-slate-400 dark:hover:text-slate-200'
+                  : item.featured
+                    ? 'text-rose-800 dark:text-amber-300'
+                    : 'text-stone-500 hover:text-stone-800 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
               <div className="relative">
@@ -136,7 +139,7 @@ export default function Navbar({
                   </span>
                 )}
               </div>
-              <span className="truncate">{item.shortLabel}</span>
+              <span className="w-full truncate text-center">{item.shortLabel}</span>
             </button>
           );
         })}

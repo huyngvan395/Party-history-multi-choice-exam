@@ -197,8 +197,25 @@ export default function ExamView({
     setCurrentIdx((idx) => Math.min(examQuestions.length - 1, idx + 1));
   }, [examQuestions.length, phase, showSubmitModal]);
 
+  // Lock background body scroll when mobile palette drawer is open
+  useEffect(() => {
+    if (!mobilePaletteOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobilePaletteOpen]);
+
+  // Smoothly scroll main content to top when changing question or phase
+  useEffect(() => {
+    if (phase === 'running' || phase === 'result') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [currentIdx, phase]);
+
   useQuizKeyboard({
-    enabled: phase === 'running' && !showSubmitModal,
+    enabled: phase === 'running' && !showSubmitModal && !mobilePaletteOpen,
     onSelectOption: handleSelectOption,
     onPrev: handlePrev,
     onNext: handleNext,
@@ -349,15 +366,15 @@ export default function ExamView({
             </div>
           </div>
 
-          {/* Pool Notice if current sample bank < selectedCount */}
+          {/* Pool Notice if selected scope has fewer questions than selectedCount */}
           {poolQuestions.length < selectedCount && (
             <div className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/80 p-4 text-xs leading-relaxed text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
               <span>
-                Ngân hàng câu hỏi hiện có <strong>{poolQuestions.length} câu</strong> trong phạm vi
-                Chương {selectedChapters.join(', ')} (đang dùng bộ câu hỏi mẫu kiểm thử). Đề thi sẽ
-                tự động lấy tối đa <strong>{actualQuestionCount} câu</strong> hiện có và tự mở rộng
-                đủ <strong>{selectedCount} câu</strong> ngay khi nạp ngân hàng đầy đủ ở Giai đoạn 3.
+                Phạm vi Chương {selectedChapters.join(', ')} hiện có{' '}
+                <strong>{poolQuestions.length} câu</strong>. Đề thi sẽ tự động lấy tối đa{' '}
+                <strong>{actualQuestionCount} câu</strong> phù hợp (chọn thêm chương khác để đủ{' '}
+                <strong>{selectedCount} câu</strong>).
               </span>
             </div>
           )}
@@ -401,8 +418,8 @@ export default function ExamView({
     const diffInfo = DIFFICULTY_META[currentQuestion.difficulty] || DIFFICULTY_META['nhan-biet'];
 
     const renderPaletteGrid = () => (
-      <div className="space-y-4">
-        <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold">
+      <div className="flex h-full min-h-0 flex-col">
+        <div className="grid shrink-0 grid-cols-3 gap-2 text-center text-[11px] font-semibold">
           <div className="rounded-xl bg-emerald-50 px-2 py-1.5 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
             Đã làm: {answeredCount}
           </div>
@@ -414,48 +431,53 @@ export default function ExamView({
           </div>
         </div>
 
-        <div className="grid grid-cols-5 gap-2">
-          {examQuestions.map((q, idx) => {
-            const isAns = answers[q.id] !== undefined;
-            const isFlg = flagged.has(q.id);
-            const isCurr = idx === currentIdx;
+        <div className="thin-scrollbar my-3.5 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
+          <div className="grid grid-cols-5 gap-2 py-0.5">
+            {examQuestions.map((q, idx) => {
+              const isAns = answers[q.id] !== undefined;
+              const isFlg = flagged.has(q.id);
+              const isCurr = idx === currentIdx;
 
-            let cellClass =
-              'border-stone-200 bg-white text-stone-700 hover:bg-stone-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300';
-            if (isAns) {
-              cellClass =
-                'border-emerald-400 bg-emerald-100 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200';
-            }
-            if (isCurr) {
-              cellClass +=
-                ' ring-2 ring-rose-600 ring-offset-1 dark:ring-rose-400 dark:ring-offset-slate-900';
-            }
+              let cellClass =
+                'border-stone-200 bg-white text-stone-700 hover:bg-stone-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300';
+              if (isAns) {
+                cellClass =
+                  'border-emerald-400 bg-emerald-100 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200';
+              }
+              if (isCurr) {
+                cellClass +=
+                  ' ring-2 ring-rose-600 ring-offset-1 dark:ring-rose-400 dark:ring-offset-slate-900';
+              }
 
-            return (
-              <button
-                key={q.id}
-                type="button"
-                onClick={() => {
-                  setCurrentIdx(idx);
-                  setMobilePaletteOpen(false);
-                }}
-                className={`relative flex h-10 items-center justify-center rounded-xl border text-xs font-bold transition ${cellClass}`}
-              >
-                {idx + 1}
-                {isFlg && (
-                  <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 text-white shadow-xs">
-                    <Flag className="h-2.5 w-2.5 fill-current" />
-                  </span>
-                )}
-              </button>
-            );
-          })}
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => {
+                    setCurrentIdx(idx);
+                    setMobilePaletteOpen(false);
+                  }}
+                  className={`relative flex h-10 items-center justify-center rounded-xl border text-xs font-bold transition ${cellClass}`}
+                >
+                  {idx + 1}
+                  {isFlg && (
+                    <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 text-white shadow-xs">
+                      <Flag className="h-2.5 w-2.5 fill-current" />
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <button
           type="button"
-          onClick={() => setShowSubmitModal(true)}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-rose-800"
+          onClick={() => {
+            setMobilePaletteOpen(false);
+            setShowSubmitModal(true);
+          }}
+          className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-rose-800"
         >
           <Send className="h-4 w-4" />
           Nộp bài thi ({answeredCount}/{examQuestions.length})
@@ -465,21 +487,21 @@ export default function ExamView({
 
     return (
       <div className="space-y-5">
-        {/* Sticky Exam Header */}
-        <div className="sticky top-[65px] z-30 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
-          <div>
-            <div className="text-sm font-bold text-stone-900 dark:text-white">
+        {/* Sticky Exam Header (khớp chiều cao Navbar cả Mobile 2 hàng lẫn Desktop 1 hàng) */}
+        <div className="sticky top-[118px] z-30 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-stone-200 bg-white/95 px-3.5 py-2.5 shadow-sm backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 sm:px-4 sm:py-3 md:top-[68px]">
+          <div className="min-w-0">
+            <div className="truncate text-xs font-bold text-stone-900 dark:text-white sm:text-sm">
               Phòng thi thử • Chương {selectedChapters.join(', ')}
             </div>
-            <div className="text-xs text-stone-500 dark:text-slate-400">
-              Đã hoàn thành {answeredCount}/{examQuestions.length} câu
+            <div className="text-[11px] text-stone-500 dark:text-slate-400 sm:text-xs">
+              Đã làm {answeredCount}/{examQuestions.length} câu
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             {/* Countdown Timer */}
             <div
-              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 font-mono text-base font-extrabold ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono text-sm font-extrabold sm:gap-2 sm:px-3.5 sm:py-2 sm:text-base ${
                 isCriticalTime
                   ? 'animate-pulse border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300'
                   : isLowTime
@@ -487,17 +509,17 @@ export default function ExamView({
                     : 'border-stone-200 bg-stone-50 text-stone-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white'
               }`}
             >
-              <Clock className="h-4 w-4" />
+              <Clock className="h-4 w-4 shrink-0" />
               <span>{formatCountdown(timeLeft)}</span>
             </div>
 
             <button
               type="button"
               onClick={() => setMobilePaletteOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-stone-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 lg:hidden"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-700 transition hover:bg-stone-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:px-3 sm:py-2 lg:hidden"
             >
-              <Grid3X3 className="h-4 w-4" />
-              Bảng câu
+              <Grid3X3 className="h-4 w-4 text-rose-600 dark:text-rose-400" />
+              <span>Bảng câu</span>
             </button>
 
             <button
@@ -512,9 +534,9 @@ export default function ExamView({
         </div>
 
         {/* Main 2-Column Exam Layout */}
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid items-start gap-6 lg:grid-cols-12">
           {/* Question Card */}
-          <div className="space-y-4 lg:col-span-8">
+          <div className="min-w-0 space-y-4 lg:col-span-8">
             <div className="rounded-3xl border border-stone-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4 dark:border-slate-800">
                 <div className="flex flex-wrap items-center gap-2">
@@ -545,7 +567,7 @@ export default function ExamView({
                 </button>
               </div>
 
-              <h2 className="mt-5 text-lg leading-relaxed font-bold text-stone-900 dark:text-slate-50 sm:text-xl">
+              <h2 className="mt-5 break-words text-lg leading-relaxed font-bold text-stone-900 dark:text-slate-50 sm:text-xl">
                 {currentQuestion.question}
               </h2>
 
@@ -572,7 +594,7 @@ export default function ExamView({
                       >
                         {OPTION_LABELS[idx]}
                       </span>
-                      <span className="flex-1 pt-0.5 text-sm leading-relaxed font-medium text-stone-800 dark:text-slate-100 sm:text-base">
+                      <span className="min-w-0 flex-1 break-words pt-0.5 text-sm leading-relaxed font-medium text-stone-800 dark:text-slate-100 sm:text-base">
                         {opt}
                       </span>
                     </button>
@@ -620,35 +642,41 @@ export default function ExamView({
             </div>
           </div>
 
-          {/* Desktop Question Palette Sidebar */}
-          <aside className="hidden lg:col-span-4 lg:block">
-            <div className="sticky top-36 rounded-3xl border border-stone-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-              <div className="mb-3 flex items-center gap-2 text-sm font-bold text-stone-900 dark:text-white">
-                <Grid3X3 className="h-4 w-4 text-rose-700 dark:text-rose-400" />
-                <span>Bảng điều hướng câu hỏi</span>
-              </div>
-              {renderPaletteGrid()}
+          {/* Desktop Question Palette Sidebar (cuộn độc lập khi đề 50-60 câu) */}
+          <aside className="hidden rounded-3xl border border-stone-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-[8.75rem] lg:col-span-4 lg:flex lg:max-h-[calc(100vh-10rem)] lg:flex-col lg:overflow-hidden">
+            <div className="mb-3 flex shrink-0 items-center gap-2 text-sm font-bold text-stone-900 dark:text-white">
+              <Grid3X3 className="h-4 w-4 text-rose-700 dark:text-rose-400" />
+              <span>Bảng điều hướng câu hỏi</span>
             </div>
+            <div className="min-h-0 flex-1 overflow-hidden">{renderPaletteGrid()}</div>
           </aside>
         </div>
 
-        {/* Mobile Palette Slide-Over */}
+        {/* Mobile Palette Slide-Over Drawer */}
         {mobilePaletteOpen && (
-          <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs lg:hidden">
-            <div className="h-full w-full max-w-xs overflow-y-auto bg-white p-5 shadow-xl dark:bg-slate-900">
-              <div className="mb-4 flex items-center justify-between">
-                <span className="text-base font-bold text-stone-900 dark:text-white">
-                  Bảng điều hướng câu hỏi
-                </span>
+          <div className="fixed inset-0 z-50 flex justify-end lg:hidden">
+            <div
+              className="fixed inset-0 bg-stone-950/60 backdrop-blur-xs"
+              onClick={() => setMobilePaletteOpen(false)}
+            />
+            <div className="relative z-10 flex h-dvh max-h-dvh w-[88%] max-w-xs flex-col overflow-hidden bg-white p-5 shadow-2xl dark:bg-slate-900">
+              <div className="mb-4 flex shrink-0 items-center justify-between border-b border-stone-100 pb-3 dark:border-slate-800">
+                <div className="flex items-center gap-2">
+                  <Grid3X3 className="h-4 w-4 text-rose-700 dark:text-rose-400" />
+                  <span className="text-sm font-bold text-stone-900 dark:text-white">
+                    Bảng điều hướng ({examQuestions.length} câu)
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={() => setMobilePaletteOpen(false)}
-                  className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100 dark:hover:bg-slate-800"
+                  aria-label="Đóng bảng điều hướng"
+                  className="rounded-lg p-1.5 text-stone-500 transition hover:bg-stone-100 dark:text-slate-400 dark:hover:bg-slate-800"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              {renderPaletteGrid()}
+              <div className="min-h-0 flex-1 overflow-hidden">{renderPaletteGrid()}</div>
             </div>
           </div>
         )}
@@ -748,28 +776,28 @@ export default function ExamView({
 
             {/* Stats & Actions */}
             <div className="space-y-5 md:col-span-8">
-              <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-900/60 dark:bg-emerald-950/30">
-                  <div className="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3 dark:border-emerald-900/60 dark:bg-emerald-950/30 sm:p-4">
+                  <div className="text-xl font-extrabold text-emerald-700 dark:text-emerald-400 sm:text-2xl">
                     {breakdown.correctCount}
                   </div>
-                  <div className="text-xs font-medium text-emerald-800/80 dark:text-emerald-300">
+                  <div className="text-[11px] font-medium text-emerald-800/80 dark:text-emerald-300 sm:text-xs">
                     Câu đúng ({breakdown.accuracy}%)
                   </div>
                 </div>
-                <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4 dark:border-rose-900/60 dark:bg-rose-950/30">
-                  <div className="text-2xl font-extrabold text-rose-700 dark:text-rose-400">
+                <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-3 dark:border-rose-900/60 dark:bg-rose-950/30 sm:p-4">
+                  <div className="text-xl font-extrabold text-rose-700 dark:text-rose-400 sm:text-2xl">
                     {breakdown.wrongCount}
                   </div>
-                  <div className="text-xs font-medium text-rose-800/80 dark:text-rose-300">
+                  <div className="text-[11px] font-medium text-rose-800/80 dark:text-rose-300 sm:text-xs">
                     Câu làm sai
                   </div>
                 </div>
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
-                  <div className="text-2xl font-extrabold text-stone-700 dark:text-slate-200">
+                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3 dark:border-slate-700 dark:bg-slate-800/60 sm:p-4">
+                  <div className="text-xl font-extrabold text-stone-700 dark:text-slate-200 sm:text-2xl">
                     {breakdown.unansweredCount}
                   </div>
-                  <div className="text-xs font-medium text-stone-500 dark:text-slate-400">
+                  <div className="text-[11px] font-medium text-stone-500 dark:text-slate-400 sm:text-xs">
                     Chưa trả lời
                   </div>
                 </div>
@@ -862,7 +890,7 @@ export default function ExamView({
                 Phát hiện phần hổng
               </span>
             </div>
-            <div className="max-h-72 space-y-3 overflow-y-auto pr-1">
+            <div className="thin-scrollbar max-h-72 space-y-3 overflow-y-auto overscroll-contain pr-1">
               {breakdown.sectionStats.map((s) => {
                 const isWeak = s.percent < 70;
                 return (
@@ -985,7 +1013,7 @@ export default function ExamView({
                       </button>
                     </div>
 
-                    <p className="mt-3 text-sm font-bold text-stone-900 dark:text-white sm:text-base">
+                    <p className="mt-3 break-words text-sm font-bold text-stone-900 dark:text-white sm:text-base">
                       {q.question}
                     </p>
 
@@ -1007,16 +1035,16 @@ export default function ExamView({
                             key={optIdx}
                             className={`flex items-start gap-2 rounded-xl border px-3 py-2 text-xs leading-relaxed sm:text-sm ${cls}`}
                           >
-                            <span className="font-bold">{OPTION_LABELS[optIdx]}.</span>
-                            <span className="flex-1">{opt}</span>
+                            <span className="shrink-0 font-bold">{OPTION_LABELS[optIdx]}.</span>
+                            <span className="min-w-0 flex-1 break-words">{opt}</span>
                           </div>
                         );
                       })}
                     </div>
 
-                    <div className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-stone-700 dark:border-amber-800/50 dark:bg-amber-950/25 dark:text-slate-200 sm:text-sm">
+                    <div className="mt-3 break-words rounded-xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-stone-800 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-slate-100 sm:text-sm">
                       <div className="mb-1 flex items-center gap-1.5 font-bold text-amber-900 dark:text-amber-300">
-                        <Lightbulb className="h-4 w-4" />
+                        <Lightbulb className="h-4 w-4 shrink-0" />
                         Giải thích chi tiết:
                       </div>
                       {q.explanation}

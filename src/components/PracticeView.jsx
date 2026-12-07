@@ -231,7 +231,7 @@ export default function PracticeView({
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Chapter -> Section Tree */}
-        <div className="space-y-4 lg:col-span-8">
+        <div className="min-w-0 space-y-4 lg:col-span-8">
           {chapterTree.map((chap) => {
             const chapKeys = chap.sections.map((s) => `${chap.chapter}::${s.sectionId}`);
             const selectedInChap = chapKeys.filter((k) => selectedSections.has(k)).length;
@@ -297,20 +297,20 @@ export default function PracticeView({
                       return (
                         <label
                           key={secKey}
-                          className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-3 pl-11 transition ${
+                          className={`flex cursor-pointer items-center justify-between gap-3 px-3.5 py-3 transition sm:px-4 sm:pl-11 ${
                             checked
                               ? 'bg-rose-50/40 dark:bg-rose-950/15'
                               : 'hover:bg-stone-50 dark:hover:bg-slate-800/40'
                           }`}
                         >
-                          <div className="flex items-start gap-3">
+                          <div className="flex min-w-0 flex-1 items-start gap-3">
                             <input
                               type="checkbox"
                               checked={checked}
                               onChange={() => toggleSection(secKey)}
-                              className="mt-1 h-4 w-4 rounded border-stone-300 text-rose-700 focus:ring-rose-500 dark:border-slate-600 dark:bg-slate-800"
+                              className="mt-1 h-4 w-4 shrink-0 rounded border-stone-300 text-rose-700 focus:ring-rose-500 dark:border-slate-600 dark:bg-slate-800"
                             />
-                            <div>
+                            <div className="min-w-0 flex-1 break-words">
                               <span className="mr-2 inline-block rounded-md bg-stone-100 px-1.5 py-0.5 text-xs font-bold text-stone-700 dark:bg-slate-800 dark:text-slate-300">
                                 {sec.sectionId}
                               </span>
@@ -334,8 +334,8 @@ export default function PracticeView({
         </div>
 
         {/* Right: Practice Options Panel */}
-        <div className="lg:col-span-4">
-          <div className="sticky top-24 space-y-5 rounded-3xl border border-stone-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="min-w-0 lg:col-span-4">
+          <div className="space-y-5 rounded-3xl border border-stone-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-20">
             <div className="flex items-center gap-2 text-base font-bold text-stone-900 dark:text-white">
               <SlidersHorizontal className="h-5 w-5 text-rose-700 dark:text-rose-400" />
               <span>Tùy chọn phiên học</span>

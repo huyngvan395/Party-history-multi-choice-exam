@@ -118,30 +118,30 @@ export default function ReviewView({
           Ôn lại và trả lời đúng <strong>2 lần liên tiếp</strong> để xóa sổ lỗ hổng kiến thức.
         </p>
 
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           <button
             type="button"
             onClick={() => setSubTab('wrong')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition sm:w-auto ${
               subTab === 'wrong'
                 ? 'bg-rose-700 text-white shadow-xs'
                 : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
             }`}
           >
-            <AlertTriangle className="h-4 w-4" />
+            <AlertTriangle className="h-4 w-4 shrink-0" />
             Sổ tay câu sai ({wrongQuestions.length})
           </button>
 
           <button
             type="button"
             onClick={() => setSubTab('bookmarks')}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition sm:w-auto ${
               subTab === 'bookmarks'
                 ? 'bg-amber-600 text-white shadow-xs'
                 : 'bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
             }`}
           >
-            <Bookmark className="h-4 w-4" />
+            <Bookmark className="h-4 w-4 shrink-0" />
             Sổ tay ghi nhớ ({bookmarkedQuestions.length})
           </button>
         </div>
@@ -235,7 +235,7 @@ export default function ReviewView({
                         </div>
                       </div>
 
-                      <p className="mt-3 text-sm font-bold text-stone-900 dark:text-white sm:text-base">
+                      <p className="mt-3 break-words text-sm font-bold text-stone-900 dark:text-white sm:text-base">
                         {q.question}
                       </p>
 
@@ -259,13 +259,13 @@ export default function ReviewView({
 
                       {isExpanded && (
                         <div className="mt-3 space-y-3 border-t border-stone-100 pt-3 dark:border-slate-800">
-                          <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs font-semibold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200 sm:text-sm">
+                          <div className="break-words rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs font-semibold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200 sm:text-sm">
                             Đáp án đúng ({OPTION_LABELS[q.correctIndex]}):{' '}
                             {q.options[q.correctIndex]}
                           </div>
-                          <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-stone-700 dark:border-amber-800/50 dark:bg-amber-950/25 dark:text-slate-200 sm:text-sm">
+                          <div className="break-words rounded-xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-stone-800 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-slate-100 sm:text-sm">
                             <div className="mb-1 flex items-center gap-1.5 font-bold text-amber-900 dark:text-amber-300">
-                              <Lightbulb className="h-4 w-4" />
+                              <Lightbulb className="h-4 w-4 shrink-0" />
                               Giải thích chi tiết:
                             </div>
                             {q.explanation}
@@ -343,17 +343,17 @@ export default function ReviewView({
                         </button>
                       </div>
 
-                      <p className="mt-3 text-sm font-bold text-stone-900 dark:text-white sm:text-base">
+                      <p className="mt-3 break-words text-sm font-bold text-stone-900 dark:text-white sm:text-base">
                         {q.question}
                       </p>
 
-                      <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs font-semibold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200 sm:text-sm">
+                      <div className="mt-3 break-words rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs font-semibold text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200 sm:text-sm">
                         Đáp án đúng: {q.options[q.correctIndex]}
                       </div>
 
-                      <div className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-stone-700 dark:border-amber-800/50 dark:bg-amber-950/25 dark:text-slate-200 sm:text-sm">
+                      <div className="mt-3 break-words rounded-xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-stone-800 dark:border-amber-800/50 dark:bg-amber-950/30 dark:text-slate-100 sm:text-sm">
                         <div className="mb-1 flex items-center gap-1.5 font-bold text-amber-900 dark:text-amber-300">
-                          <Lightbulb className="h-4 w-4" />
+                          <Lightbulb className="h-4 w-4 shrink-0" />
                           Giải thích chi tiết:
                         </div>
                         {q.explanation}

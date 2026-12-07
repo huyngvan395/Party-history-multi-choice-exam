@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -92,6 +92,10 @@ export default function PracticeSession({
       setShowSummary(true);
     }
   }, [answers, currentIdx, questions.length, showSummary]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [currentIdx, showSummary]);
 
   useQuizKeyboard({
     enabled: !showSummary && Boolean(currentQuestion),
@@ -306,7 +310,7 @@ export default function PracticeSession({
         </p>
 
         {/* Question Text */}
-        <h3 className="mt-2 text-lg leading-relaxed font-bold text-stone-900 dark:text-slate-50 sm:text-xl">
+        <h3 className="mt-2 break-words text-lg leading-relaxed font-bold text-stone-900 dark:text-slate-50 sm:text-xl">
           <span className="mr-2 text-rose-700 dark:text-rose-400">Câu {currentIdx + 1}:</span>
           {currentQuestion.question}
         </h3>
@@ -352,7 +356,7 @@ export default function PracticeSession({
                 >
                   {OPTION_LABELS[idx]}
                 </span>
-                <span className="flex-1 pt-0.5 text-sm leading-relaxed font-medium text-stone-800 dark:text-slate-100 sm:text-base">
+                <span className="min-w-0 flex-1 break-words pt-0.5 text-sm leading-relaxed font-medium text-stone-800 dark:text-slate-100 sm:text-base">
                   {opt}
                 </span>
                 {isLocked && isCorrectOpt && (
@@ -386,7 +390,7 @@ export default function PracticeSession({
                 Giải thích chi tiết (Đáp án đúng: {OPTION_LABELS[currentQuestion.correctIndex]})
               </span>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-stone-700 dark:text-slate-200">
+            <p className="mt-2 break-words text-sm leading-relaxed text-stone-800 dark:text-slate-100">
               {currentQuestion.explanation}
             </p>
           </div>
@@ -440,7 +444,7 @@ export default function PracticeSession({
             Đã trả lời {stats.answered} / {questions.length}
           </span>
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="thin-scrollbar flex max-h-44 flex-wrap gap-1.5 overflow-y-auto pr-1">
           {questions.map((q, idx) => {
             const ans = answers[q.id];
             let btnClass =

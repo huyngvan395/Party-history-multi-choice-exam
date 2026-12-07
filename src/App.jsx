@@ -72,7 +72,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors dark:bg-[#0c0f17] dark:text-slate-100">
+    <div className="min-h-screen overflow-x-clip bg-[#faf8f5] text-stone-900 transition-colors dark:bg-[#0c0f17] dark:text-slate-100">
       <Navbar
         activeTab={activeTab}
         onChangeTab={(tab) => handleNavigate(tab)}
