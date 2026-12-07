@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import Navbar from './components/Navbar';
 import DashboardView from './components/DashboardView';
+import TheoryView from './components/TheoryView';
 import PracticeView from './components/PracticeView';
 import ExamView from './components/ExamView';
 import ReviewView from './components/ReviewView';
@@ -17,12 +18,14 @@ export default function App() {
     toggleBookmark,
     removeWrongQuestion,
     deleteExamHistoryItem,
+    toggleTheoryMastered,
     resetAllProgress,
   } = useStudyProgress();
 
   const [activeTab, setActiveTab] = useState('dashboard');
   const [reviewSubTab, setReviewSubTab] = useState('wrong');
-  const [practiceQuickChapter, setPracticeQuickChapter] = useState(null);
+  const [practiceSelection, setPracticeSelection] = useState(null);
+  const [theoryQuickChapter, setTheoryQuickChapter] = useState(null);
   const [examInProgress, setExamInProgress] = useState(false);
 
   const wrongCount = useMemo(() => {
@@ -39,13 +42,33 @@ export default function App() {
   }, []);
 
   const handleStartQuickChapter = useCallback((chapterNum) => {
-    setPracticeQuickChapter(chapterNum);
+    setPracticeSelection({
+      chapter: chapterNum,
+      sectionIds: null,
+      label: `Toàn bộ Chương ${chapterNum}`,
+    });
     setActiveTab('practice');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const clearQuickChapter = useCallback(() => {
-    setPracticeQuickChapter(null);
+  const handlePracticeSelection = useCallback((selection) => {
+    setPracticeSelection(selection);
+    setActiveTab('practice');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const clearPracticeSelection = useCallback(() => {
+    setPracticeSelection(null);
+  }, []);
+
+  const handleStartQuickTheory = useCallback((chapterNum) => {
+    setTheoryQuickChapter(chapterNum);
+    setActiveTab('theory');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const clearTheoryQuickChapter = useCallback(() => {
+    setTheoryQuickChapter(null);
   }, []);
 
   return (
@@ -65,15 +88,26 @@ export default function App() {
             progress={progress}
             onNavigate={handleNavigate}
             onStartQuickChapter={handleStartQuickChapter}
+            onStartQuickTheory={handleStartQuickTheory}
             onDeleteExamHistory={deleteExamHistoryItem}
             onResetAllProgress={resetAllProgress}
           />
         )}
 
+        {activeTab === 'theory' && (
+          <TheoryView
+            initialChapter={theoryQuickChapter}
+            onClearInitialChapter={clearTheoryQuickChapter}
+            masteredTheorySections={progress.masteredTheorySections}
+            onToggleTheoryMastered={toggleTheoryMastered}
+            onPracticeSelection={handlePracticeSelection}
+          />
+        )}
+
         {activeTab === 'practice' && (
           <PracticeView
-            initialChapter={practiceQuickChapter}
-            onClearInitialChapter={clearQuickChapter}
+            initialSelection={practiceSelection}
+            onClearInitialSelection={clearPracticeSelection}
             progress={progress}
             onToggleBookmark={toggleBookmark}
             onRecordPracticeAnswer={recordPracticeAnswer}

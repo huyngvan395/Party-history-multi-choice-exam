@@ -7,6 +7,7 @@ const DEFAULT_STATE = {
   wrongBank: {}, // { [qId]: { wrongCount, consecutiveCorrect, addedAt, lastWrongAt } }
   bookmarks: [], // string[]
   examHistory: [], // Array of exam attempt summaries
+  masteredTheorySections: [], // string[] of sectionIds (e.g. ["1.1.1", "2.1.2"])
 };
 
 function loadInitialProgress() {
@@ -19,6 +20,9 @@ function loadInitialProgress() {
       wrongBank: parsed.wrongBank && typeof parsed.wrongBank === 'object' ? parsed.wrongBank : {},
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
       examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
+      masteredTheorySections: Array.isArray(parsed.masteredTheorySections)
+        ? parsed.masteredTheorySections
+        : [],
     };
   } catch {
     return DEFAULT_STATE;
@@ -180,6 +184,18 @@ export function useStudyProgress() {
     }));
   }, []);
 
+  const toggleTheoryMastered = useCallback((sectionId) => {
+    setProgress((prev) => {
+      const exists = prev.masteredTheorySections.includes(sectionId);
+      return {
+        ...prev,
+        masteredTheorySections: exists
+          ? prev.masteredTheorySections.filter((id) => id !== sectionId)
+          : [...prev.masteredTheorySections, sectionId],
+      };
+    });
+  }, []);
+
   const resetAllProgress = useCallback(() => {
     setProgress(DEFAULT_STATE);
   }, []);
@@ -191,6 +207,7 @@ export function useStudyProgress() {
     toggleBookmark,
     removeWrongQuestion,
     deleteExamHistoryItem,
+    toggleTheoryMastered,
     resetAllProgress,
   };
 }

@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  BookMarked,
   BookOpen,
   ClipboardCheck,
   LayoutDashboard,
@@ -10,10 +11,17 @@ import {
 } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Tổng quan', shortLabel: 'Tổng quan', icon: LayoutDashboard },
+  {
+    id: 'theory',
+    label: 'Lý thuyết trọng tâm',
+    shortLabel: 'Lý thuyết',
+    icon: BookMarked,
+    featured: true,
+  },
   { id: 'practice', label: 'Luyện theo Chương', shortLabel: 'Luyện sâu', icon: BookOpen },
   { id: 'exam', label: 'Thi thử tổng hợp', shortLabel: 'Thi thử', icon: ClipboardCheck },
   { id: 'review', label: 'Sổ tay & Câu sai', shortLabel: 'Sổ tay', icon: BookmarkCheck },
+  { id: 'dashboard', label: 'Tổng quan', shortLabel: 'Tổng quan', icon: LayoutDashboard },
 ];
 
 export default function Navbar({
@@ -67,14 +75,16 @@ export default function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => handleSelect(item.id)}
-                className={`relative flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all ${
+                className={`relative flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all lg:px-3.5 lg:text-sm ${
                   isActive
                     ? 'bg-rose-700 text-white shadow-sm shadow-rose-900/20 dark:bg-rose-600'
-                    : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                    : item.featured
+                      ? 'bg-amber-50/90 text-rose-800 ring-1 ring-amber-200/90 hover:bg-amber-100/80 dark:bg-amber-950/35 dark:text-amber-200 dark:ring-amber-800/60 dark:hover:bg-amber-950/60'
+                      : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
                 }`}
               >
-                <Icon className="h-4 w-4" />
-                <span>{item.label}</span>
+                <Icon className="h-4 w-4 shrink-0" />
+                <span className="whitespace-nowrap">{item.label}</span>
                 {item.id === 'review' && wrongCount > 0 && (
                   <span
                     className={`ml-0.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
@@ -103,7 +113,7 @@ export default function Navbar({
       </div>
 
       {/* Mobile Bottom-style Sub-Nav */}
-      <nav className="grid grid-cols-4 border-t border-stone-200/80 bg-white/90 px-2 py-1.5 dark:border-slate-800 dark:bg-slate-900/90 md:hidden">
+      <nav className="grid grid-cols-5 border-t border-stone-200/80 bg-white/90 px-1.5 py-1.5 dark:border-slate-800 dark:bg-slate-900/90 md:hidden">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;

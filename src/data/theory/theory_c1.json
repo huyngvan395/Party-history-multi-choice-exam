@@ -1,0 +1,420 @@
+{
+  "chapter": 1,
+  "title": "Chương 1: Đảng Cộng sản Việt Nam ra đời và lãnh đạo đấu tranh giành chính quyền (1930 - 1945)",
+  "period": "1930 – 1945",
+  "overview": [
+    "Làm rõ bối cảnh quốc tế và trong nước cuối thế kỷ XIX – đầu thế kỷ XX dẫn tới sự khủng hoảng về đường lối cứu nước trước khi có Đảng.",
+    "Trình bày hành trình chuẩn bị về tư tưởng, chính trị, tổ chức của Nguyễn Ái Quốc và sự kiện lịch sử thành lập Đảng Cộng sản Việt Nam cùng Cương lĩnh chính trị đầu tiên (2/1930).",
+    "Phân tích quá trình Đảng lãnh đạo cách mạng qua 3 giai đoạn lớn: Cao trào 1930–1931 & khôi phục 1932–1935, Phong trào Dân chủ 1936–1939, và Chuyển hướng chiến lược 1939–1945.",
+    "Khẳng định tầm vóc, nguyên nhân thắng lợi và các bài học kinh nghiệm nền tảng của Cách mạng Tháng Tám năm 1945 khai sinh nước Việt Nam Dân chủ Cộng hòa."
+  ],
+  "majorSections": [
+    {
+      "id": "1.1",
+      "title": "Đảng Cộng sản Việt Nam ra đời và Cương lĩnh chính trị đầu tiên của Đảng (2/1930)",
+      "summary": "Từ cuộc khủng hoảng đường lối cứu nước cuối thế kỷ XIX – đầu thế kỷ XX đến quá trình Nguyễn Ái Quốc truyền bá chủ nghĩa Mác – Lênin, chuẩn bị các điều kiện và hợp nhất thành lập Đảng Cộng sản Việt Nam đầu năm 1930." ,
+      "sections": [
+        {
+          "sectionId": "1.1.1",
+          "sectionTitle": "Bối cảnh lịch sử",
+          "summary": "Hoàn cảnh quốc tế thời đại đế quốc chủ nghĩa, chính sách cai trị tàn bạo của thực dân Pháp, sự phân hóa giai cấp – mâu thuẫn cơ bản và các phong trào yêu nước theo khuynh hướng phong kiến, tư sản trước khi có Đảng.",
+          "topics": [
+            {
+              "id": "t1_1.1.1_01",
+              "heading": "Tình hình thế giới cuối thế kỷ XIX – đầu thế kỷ XX",
+              "timeline": "Cuối thế kỷ XIX – 1919",
+              "keyPoints": [
+                "**Chủ nghĩa đế quốc (CNTB độc quyền)** hình thành với **5 đặc điểm cơ bản**: tập trung sản xuất và tổ chức độc quyền; tư bản tài chính và đầu sỏ tài chính; xuất khẩu tư bản; phân chia thế giới về kinh tế; phân chia thế giới về lãnh thổ.",
+                "**Cách mạng Tháng Mười Nga (1917)** thắng lợi mở đầu thời đại mới — nêu tấm gương sáng cổ vũ các dân tộc thuộc địa bị áp bức đứng lên tự giải phóng.",
+                "**Quốc tế Cộng sản (Quốc tế III, 3/1919)** ra đời, giữ vai trò quan trọng trong việc truyền bá chủ nghĩa Mác – Lênin và chỉ đạo vấn đề thành lập Đảng Cộng sản ở Việt Nam."
+              ],
+              "quotes": [
+                "“Thời đại cách mạng chống đế quốc, thời đại giải phóng dân tộc” — Đánh giá về thời đại mới mở ra từ Cách mạng Tháng Mười Nga (1917)"
+              ],
+              "examTips": [
+                "**Bẫy hay gặp:** Đề thi hay hỏi *“Đâu KHÔNG PHẢI là hoàn cảnh quốc tế?”* → Nhớ **Tư tưởng Hồ Chí Minh** và **chính sách khai thác thuộc địa của Pháp tại Việt Nam** là yếu tố **trong nước / chủ quan**, KHÔNG phải hoàn cảnh quốc tế."
+              ]
+            },
+            {
+              "id": "t1_1.1.1_02",
+              "heading": "Thực dân Pháp xâm lược và chính sách cai trị thuộc địa",
+              "timeline": "1/9/1858 – 6/6/1884",
+              "keyPoints": [
+                "**Mốc mở đầu xâm lược:** Ngày **1/9/1858**, liên quân Pháp – Tây Ban Nha nổ súng tấn công cửa biển **Đà Nẵng**.",
+                "**Mốc mất chủ quyền hoàn toàn:** Ngày **6/6/1884**, triều đình nhà Nguyễn ký **Hiệp ước Patơnốt** (gồm 19 điều khoản), chính thức thừa nhận nền bảo hộ của Pháp — biến Việt Nam thành nước **thuộc địa nửa phong kiến**.",
+                "**Chính sách chính trị:** Chuyên chế, bóp nghẹt tự do, tước quyền đối nội – đối ngoại; thực hiện chính sách **“chia để trị”** (chia Việt Nam thành Bắc Kỳ, Trung Kỳ, Nam Kỳ với 3 chế độ cai trị khác nhau), kết hợp cai trị trực tiếp với duy trì triều đình phong kiến làm tay sai.",
+                "**Chính sách kinh tế:** Lạc hậu, phụ thuộc; cướp đoạt ruộng đất lập đồn điền trồng lúa, cao su; chỉ phát triển công nghiệp phục vụ khai thác tài nguyên và độc quyền thuế khóa.",
+                "**Chính sách văn hóa – xã hội:** Nô dịch, **ngu dân**, dung túng hủ tục lạc hậu (*“Nhà tù nhiều hơn trường học”*)."
+              ],
+              "quotes": [
+                "“Hiệp ước Patơnốt mang ý nghĩa một bản khai tử đối với chủ quyền đối ngoại của vua nước Nam” — Giáo trình Lịch sử Đảng CSVN"
+              ],
+              "examTips": [
+                "**Phân biệt hai hiệp ước:** Hiệp ước Hác-măng (1883) là bước áp đặt sơ bộ, còn **Hiệp ước Patơnốt (6/6/1884)** mới là văn kiện chính thức kết thúc độc lập, mang ý nghĩa **bản khai tử chủ quyền đối ngoại**."
+              ]
+            },
+            {
+              "id": "t1_1.1.1_03",
+              "heading": "Sự phân hóa giai cấp và hai mâu thuẫn cơ bản trong xã hội Việt Nam",
+              "timeline": "Đầu thế kỷ XX",
+              "keyPoints": [
+                "**Giai cấp cũ (có từ thời phong kiến):** Địa chủ phong kiến và nông dân.",
+                "**Hai giai cấp mới ra đời** gắn với các cuộc khai thác thuộc địa của Pháp: **Giai cấp công nhân** và **Giai cấp tư sản** (cùng tầng lớp tiểu tư sản).",
+                "**Đặc điểm giai cấp công nhân Việt Nam:** Ra đời **trước** giai cấp tư sản Việt Nam, chịu 3 tầng áp bức (đế quốc, phong kiến, tư sản), gắn bó mật thiết với nông dân.",
+                "**Hai mâu thuẫn cơ bản:** (1) Toàn thể **dân tộc Việt Nam với đế quốc xâm lược và tay sai**; (2) **Nông dân Việt Nam với địa chủ phong kiến**.",
+                "**Mâu thuẫn chủ yếu, bao trùm nhất:** Mâu thuẫn giữa toàn thể dân tộc Việt Nam với đế quốc xâm lược và tay sai."
+              ],
+              "quotes": [],
+              "examTips": [
+                "**Bẫy kinh điển rất hay sai:** Dưới chế độ **phong kiến thuần túy**, yêu cầu bức thiết nhất của nông dân là **Ruộng đất**; nhưng dưới chế độ **thực dân nửa phong kiến** (mất nước), yêu cầu bức thiết nhất của nông dân Việt Nam là **Độc lập dân tộc**!",
+                "**Bẫy giai cấp mới:** Nếu đề hỏi *“xuất hiện những giai cấp mới nào?”* → chọn **Công nhân và Tư sản** (KHÔNG chọn phương án có Nông dân hay Địa chủ)."
+              ]
+            },
+            {
+              "id": "t1_1.1.1_04",
+              "heading": "Các phong trào yêu nước trước khi có Đảng (Phong kiến & Tư sản)",
+              "timeline": "1885 – 1930",
+              "keyPoints": [
+                "**Khuynh hướng phong kiến:** **Phong trào Cần Vương (1885–1896)** do vua Hàm Nghi khởi xướng với 3 cuộc khởi nghĩa tiêu biểu **Ba Đình, Bãi Sậy, Hương Khê** (Phan Đình Phùng); **Khởi nghĩa Yên Thế (1884–1913)** do **Hoàng Hoa Thám** lãnh đạo là cuộc khởi nghĩa nông dân tiêu biểu nhất nhưng *“mang nặng cốt cách phong kiến”*.",
+                "**Khuynh hướng dân chủ tư sản:** **Phan Bội Châu** theo xu hướng **bạo động** (phong trào **Đông Du**, dựa vào Nhật); **Phan Châu Trinh** theo xu hướng **cải cách** (phong trào **Duy Tân**, chủ trương *“Khai dân trí, chấn dân khí, hậu dân sinh”*); **Việt Nam Quốc dân Đảng (25/12/1927)** là chính đảng tư sản ra đời muộn nhất và khép lại khuynh hướng tư sản sau khởi nghĩa Yên Bái (2/1930).",
+                "**Điểm chung:** Đều hướng tới mục tiêu **độc lập dân tộc**, tiếp nối truyền thống yêu nước.",
+                "**Nguyên nhân thất bại sâu xa:** Hạn chế về bản chất **giai cấp lãnh đạo** (phong kiến lỗi thời, tư sản non yếu), thiếu đường lối chính trị đúng đắn, tổ chức thiếu chặt chẽ, chưa tập hợp được rộng rãi toàn dân."
+              ],
+              "quotes": [
+                "“Chẳng khác nào đuổi hổ cửa trước, rước beo cửa sau” — Nguyễn Ái Quốc nhận xét phong trào Đông Du (Phan Bội Châu)",
+                "“Chẳng khác gì đến xin giặc rủ lòng thương” — Nguyễn Ái Quốc nhận xét phong trào Duy Tân (Phan Châu Trinh)",
+                "“Khai dân trí, chấn dân khí, hậu dân sinh” — Chủ trương phong trào Duy Tân"
+              ],
+              "examTips": [
+                "**Chống nhầm 2 câu nhận xét của Bác:** Đông Du (dựa Nhật → thú dữ khác vào thay Pháp) = *“đuổi hổ cửa trước, rước beo cửa sau”*; Duy Tân (xin Pháp cải cách) = *“xin giặc rủ lòng thương”*."
+              ]
+            }
+          ]
+        },
+        {
+          "sectionId": "1.1.2",
+          "sectionTitle": "Nguyễn Ái Quốc chuẩn bị các điều kiện để thành lập Đảng",
+          "summary": "Hành trình tìm đường cứu nước của Nguyễn Ái Quốc (1911–1920), sự chuyển biến của phong trào công nhân (tự phát → tự giác), Hội Việt Nam Cách mạng Thanh niên (6/1925), báo Thanh Niên và phong trào “Vô sản hóa” (1928–1929).",
+          "topics": [
+            {
+              "id": "t1_1.1.2_01",
+              "heading": "Hành trình tìm đường cứu nước và xác lập con đường vô sản",
+              "timeline": "5/6/1911 – 1920",
+              "keyPoints": [
+                "**Ngày 5/6/1911:** Tại **bến cảng Nhà Rồng**, Nguyễn Tất Thành lên tàu buôn Pháp **Amiral Latouche-Tréville** sang phương Tây tìm đường cứu nước.",
+                "**Năm 1920:** Đọc *Sơ thảo lần thứ nhất Luận cương về vấn đề dân tộc và vấn đề thuộc địa* của Lênin (**7/1920**) và bỏ phiếu tán thành Quốc tế Cộng sản tại Đại hội Tua (**12/1920**) → chính thức lựa chọn con đường **cách mạng vô sản**.",
+                "**Tiền đề tư tưởng – chính trị quyết định:** Chủ nghĩa Mác – Lênin được Nguyễn Ái Quốc truyền bá vào Việt Nam."
+              ],
+              "quotes": [],
+              "examTips": [
+                "**Bẫy mốc năm:** Rời cảng Nhà Rồng là **1911**; lựa chọn con đường giải phóng dân tộc theo khuynh hướng vô sản là **1920** (không nhầm với 1917 Cách mạng Tháng Mười hay 1919 Quốc tế Cộng sản)."
+              ]
+            },
+            {
+              "id": "t1_1.1.2_02",
+              "heading": "Phong trào công nhân chuyển từ tự phát sang tự giác",
+              "timeline": "1918 – 1929",
+              "keyPoints": [
+                "**Trước năm 1925 (tự phát):** Chủ yếu bãi công lẻ tẻ đòi tăng lương, giảm giờ làm.",
+                "**Cột mốc 8/1925:** Cuộc bãi công của công nhân xưởng đóng tàu **Ba Son (Sài Gòn)** do đồng chí **Tôn Đức Thắng** (người sáng lập **Công hội đỏ Sài Gòn**) tổ chức — đánh dấu bước ngoặt mở đầu chuyển từ **tự phát sang tự giác**.",
+                "**Giai đoạn 1925 – 1929:** Bãi công diễn ra phổ biến, trình độ nâng cao kết hợp đấu tranh **kinh tế với chính trị**."
+              ],
+              "quotes": [],
+              "examTips": [
+                "**Lưu ý 2 câu hỏi dễ gặp:** Cột mốc sự kiện đánh dấu bước ngoặt từ tự phát sang tự giác là **Bãi công Ba Son (8/1925)**; còn tổ chức thúc đẩy mạnh mẽ quá trình chuyển biến này là **Hội Việt Nam Cách mạng Thanh niên (6/1925)**."
+              ]
+            },
+            {
+              "id": "t1_1.1.2_03",
+              "heading": "Hội Việt Nam Cách mạng Thanh niên, báo Thanh Niên và phong trào “Vô sản hóa”",
+              "timeline": "1923 – 1929",
+              "keyPoints": [
+                "**Tiến trình thành lập:** Từ **Tâm Tâm Xã (1923)** → chọn người tích cực lập **Cộng sản đoàn (3/1925)** → thành lập **Hội Việt Nam Cách mạng Thanh niên (6/1925)** tại Quảng Châu (Trung Quốc). Ba đồng chí đứng đầu thời kỳ đầu: **Nguyễn Ái Quốc, Lê Hồng Sơn, Hồ Tùng Mậu**.",
+                "**Ba vai trò lớn của Hội (1925–1929):** (1) Truyền bá chủ nghĩa Mác – Lênin vào Việt Nam; (2) Đào tạo cán bộ cách mạng; (3) Lãnh đạo phong trào công nhân và phong trào yêu nước.",
+                "**Báo Thanh Niên (ra số đầu 21/6/1925):** Cơ quan ngôn luận của Hội, là **tờ báo bí mật đầu tiên bằng chữ Quốc ngữ** của người cách mạng Việt Nam.",
+                "**Phong trào “Vô sản hóa” (1928–1929):** Đưa cán bộ vào nhà máy, hầm mỏ, bến cảng để rèn luyện lập trường vô sản và truyền bá chủ nghĩa Mác – Lênin. Tiêu biểu: **Nguyễn Văn Cừ** (mỏ than Mạo Khê – Quảng Ninh), **Ngô Gia Tự** (công nhân khuân vác ở Sài Gòn), **Nguyễn Đức Cảnh** (Hải Phòng)."
+              ],
+              "quotes": [
+                "“Là quả trứng từ đó nở ra con chim non cộng sản” — Đánh giá về Hội Việt Nam Cách mạng Thanh niên (6/1925)"
+              ],
+              "examTips": [
+                "**Nhớ chắc cặp nhân vật – địa bàn Vô sản hóa:** Nguyễn Văn Cừ → **Mạo Khê**; Ngô Gia Tự → **khuân vác Sài Gòn**; Nguyễn Đức Cảnh → **Hải Phòng**.",
+                "**Phân biệt báo chí:** *Báo Thanh Niên* (21/6/1925, bí mật, của Hội VNCMTN) vs *Báo Dân Chúng* (1936–1939, công khai tại Sài Gòn, của ĐCS Đông Dương)."
+              ]
+            }
+          ]
+        },
+        {
+          "sectionId": "1.1.3",
+          "sectionTitle": "Thành lập Đảng Cộng sản Việt Nam và Cương lĩnh chính trị đầu tiên của Đảng",
+          "summary": "Sự ra đời của 3 tổ chức cộng sản năm 1929, Hội nghị hợp nhất tại Hương Cảng (6/1 – 7/2/1930) và toàn bộ nội dung cốt lõi của Cương lĩnh chính trị đầu tiên (Chánh cương vắn tắt, Sách lược vắn tắt).",
+          "topics": [
+            {
+              "id": "t1_1.1.3_01",
+              "heading": "Sự ra đời ba tổ chức cộng sản ở Việt Nam năm 1929",
+              "timeline": "3/1929 – 9/1929",
+              "keyPoints": [
+                "**Chi bộ cộng sản đầu tiên (3/1929):** Thành lập tại số nhà **5D phố Hàm Long, Hà Nội** — phản ánh sự phân hóa tất yếu của Hội Việt Nam Cách mạng Thanh niên.",
+                "**1. Đông Dương Cộng sản Đảng (17/6/1929):** Thành lập tại số **312 phố Khâm Thiên, Hà Nội** (tách từ Hội VNCMTN ở Bắc Kỳ).",
+                "**2. An Nam Cộng sản Đảng (8/1929):** Thành lập tại **Phong cảnh Khách Lầu, Sài Gòn** (tách từ Hội VNCMTN ở Nam Kỳ).",
+                "**3. Đông Dương Cộng sản Liên đoàn (9/1929):** Hình thành từ sự phân hóa, giác ngộ cộng sản của các đảng viên tiên tiến thuộc **Tân Việt Cách mệnh Đảng**."
+              ],
+              "quotes": [],
+              "examTips": [
+                "**Bẫy thứ tự ra đời (cực hay thi):** **Đông Dương CSĐ (6/1929) → An Nam CSĐ (8/1929) → Đông Dương CSLĐ (9/1929)**.",
+                "**Bẫy nguồn gốc:** Hai tổ chức đầu từ **Hội VNCMTN**; riêng **Đông Dương CSLĐ** phân hóa từ **Hội Tân Việt**."
+              ]
+            },
+            {
+              "id": "t1_1.1.3_02",
+              "heading": "Hội nghị hợp nhất thành lập Đảng Cộng sản Việt Nam",
+              "timeline": "6/1 – 7/2/1930",
+              "keyPoints": [
+                "**Địa điểm:** Cửu Long, **Hương Cảng (Trung Quốc)** — chọn nơi đây vì thuộc địa của Anh, ngoài thẩm quyền truy bắt trực tiếp của mật thám Pháp ở Đông Dương.",
+                "**Chủ trì:** **Nguyễn Ái Quốc** (chủ động triệu tập với tư cách **phái viên của Quốc tế Cộng sản** có đầy đủ quyền quyết định).",
+                "**Thành phần tham dự:** 1 đại biểu QTCS + **2 đại biểu Đông Dương CSĐ** (Trịnh Đình Cửu, Nguyễn Đức Cảnh) + **2 đại biểu An Nam CSĐ** (**Châu Văn Liêm, Nguyễn Thiệu**). **Đông Dương Cộng sản Liên đoàn** chưa kịp cử đại biểu tham dự.",
+                "**5 điểm lớn quyết nghị:** (1) Bỏ thành kiến xung đột cũ, hợp tác thống nhất; (2) Định tên là **Đảng Cộng sản Việt Nam**; (3) Thảo Chánh cương, Sách lược và Điều lệ vắn tắt (thời gian dự bị của thợ thuyền là **3 tháng**); (4) Kế hoạch thống nhất trong nước; (5) Cử **Ban Trung ương lâm thời gồm 9 người** (có 2 đại biểu chi bộ cộng sản Trung Quốc ở Đông Dương)."
+              ],
+              "quotes": [],
+              "examTips": [
+                "**Bẫy 1:** Tổ chức KHÔNG tham dự Hội nghị đầu năm 1930 là **Đông Dương Cộng sản Liên đoàn** (chỉ được kết nạp sau đó ngày 24/2/1930).",
+                "**Bẫy 2:** Phân biệt địa điểm 4 hội nghị lớn ở Trung Quốc: **Hương Cảng** (Hội nghị thành lập Đảng 2/1930 & HNTW 10/1930); **Ma Cao** (Đại hội I, 3/1935); **Thượng Hải** (HNTW 7/1936)."
+              ]
+            },
+            {
+              "id": "t1_1.1.3_03",
+              "heading": "Nội dung Cương lĩnh chính trị đầu tiên của Đảng (2/1930)",
+              "timeline": "Tháng 2/1930",
+              "keyPoints": [
+                "**Phương hướng chiến lược:** Làm **tư sản dân quyền cách mạng và thổ địa cách mạng** để đi tới xã hội cộng sản.",
+                "**Nhiệm vụ cốt lõi:** Chống đế quốc và phong kiến, trong đó **đặt nhiệm vụ chống đế quốc, giải phóng dân tộc lên hàng đầu** (chính trị: dựng chính phủ công nông binh, lập quân đội công nông; kinh tế: tịch thu sản nghiệp lớn của đế quốc, thu ruộng đất công chia dân cày nghèo; văn hóa – xã hội: tự do tổ chức, nam nữ bình quyền, phổ thông giáo dục theo hướng công nông hóa).",
+                "**Lực lượng cách mạng:** Tập hợp **toàn thể dân tộc Việt Nam** — lấy công – nông làm gốc, lôi kéo tiểu tư sản, trí thức, trung nông; đối với **phú nông, trung tiểu địa chủ và tư bản An Nam** chưa rõ mặt phản cách mạng thì **lợi dụng, ít lâu mới làm cho họ đứng trung lập**; ai ra mặt phản cách mạng thì đánh đổ.",
+                "**Lãnh đạo cách mạng:** Giai cấp vô sản thông qua đội tiền phong là **Đảng Cộng sản Việt Nam**.",
+                "**Quan hệ quốc tế:** Là bộ phận của cách mạng thế giới, liên kết các dân tộc bị áp bức và vô sản toàn thế giới, **nhất là vô sản Pháp**."
+              ],
+              "quotes": [
+                "“Chủ trương làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản” — Chánh cương vắn tắt (2/1930)",
+                "“Giai cấp vô sản là lực lượng lãnh đạo, Đảng là đội tiền phong của vô sản giai cấp phải thu phục cho được đại bộ phận giai cấp mình, phải làm cho giai cấp mình lãnh đạo được dân chúng” — Cương lĩnh đầu tiên (2/1930)"
+              ],
+              "examTips": [
+                "**Bẫy lực lượng:** Khi đề hỏi *“Trong Cương lĩnh đầu tiên, lực lượng cách mạng gồm ai?”* → đáp án bao quát nhất là **Toàn thể dân tộc Việt Nam** (Slide 45 nhấn mạnh chữ in hoa TOÀN THỂ DÂN TỘC)."
+              ]
+            }
+          ]
+        },
+        {
+          "sectionId": "1.1.4",
+          "sectionTitle": "Ý nghĩa lịch sử của việc thành lập Đảng Cộng sản Việt Nam và Cương lĩnh đầu tiên",
+          "summary": "Quy luật ra đời đặc thù từ 3 nhân tố và tầm vóc bước ngoặt vĩ đại của sự kiện thành lập Đảng cùng Cương lĩnh tháng 2/1930.",
+          "topics": [
+            {
+              "id": "t1_1.1.4_01",
+              "heading": "Quy luật ra đời đặc thù và ý nghĩa lịch sử của Đảng & Cương lĩnh 2/1930",
+              "timeline": "Đầu năm 1930",
+              "keyPoints": [
+                "**Quy luật ra đời sáng tạo:** Đảng Cộng sản Việt Nam là sản phẩm kết hợp của **3 yếu tố**: **Chủ nghĩa Mác – Lênin + Phong trào công nhân + Phong trào yêu nước**.",
+                "**Ý nghĩa ra đời của Đảng:** Chấm dứt cuộc khủng hoảng kéo dài về đường lối và giai cấp lãnh đạo; tạo **bước ngoặt vĩ đại** mở ra những bước nhảy vọt cho cách mạng Việt Nam; trở thành **nhân tố hàng đầu quyết định mọi thắng lợi** của cách mạng Việt Nam; đưa cách mạng Việt Nam thành bộ phận khăng khít của cách mạng thế giới.",
+                "**Ý nghĩa Cương lĩnh 2/1930:** (1) Đáp ứng yêu cầu cơ bản, cấp bách của nhân dân, phù hợp xu thế thời đại; (2) Trở thành ngọn cờ đoàn kết toàn Đảng, toàn dân; (3) Thể hiện sự nhận thức, vận dụng đúng đắn chủ nghĩa Mác – Lênin vào thực tiễn Việt Nam."
+              ],
+              "quotes": [],
+              "examTips": [
+                "**Bẫy phân biệt tinh vi:** Đề hay đặt 4 đáp án trong đó 3 cái là **ý nghĩa của Cương lĩnh** (ngọn cờ đoàn kết, vận dụng đúng Mác – Lênin, đáp ứng yêu cầu cấp bách) và chỉ 1 cái là **ý nghĩa của sự ra đời Đảng** (**Tạo bước ngoặt cho những bước nhảy vọt của cách mạng Việt Nam**) — đọc kỹ chủ ngữ câu hỏi!"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1.2",
+      "title": "Lãnh đạo quá trình đấu tranh giành chính quyền (1930 – 1945)",
+      "summary": "Ba cuộc đấu tranh lớn rèn luyện Đảng và quần chúng trong 15 năm (1930–1935, 1936–1939, 1939–1945), từng bước khắc phục hạn chế của Luận cương 10/1930 để tiến tới thắng lợi vĩ đại của Cách mạng Tháng Tám 1945.",
+      "sections": [
+        {
+          "sectionId": "1.2.1",
+          "sectionTitle": "Phong trào cách mạng 1930 - 1931 và khôi phục phong trào 1932 - 1935",
+          "summary": "Cao trào Xô viết – Nghệ Tĩnh (Tổng diễn tập lần 1), Luận cương chính trị 10/1930 cùng so sánh với Cương lĩnh 2/1930, và Đại hội I của Đảng tại Ma Cao (3/1935).",
+          "topics": [
+            {
+              "id": "t1_1.2.1_01",
+              "heading": "Cao trào cách mạng 1930 – 1931 và đỉnh cao Xô viết – Nghệ Tĩnh",
+              "timeline": "1930 – 1931",
+              "keyPoints": [
+                "**Hoàn cảnh & nguyên nhân quyết định:** Khủng hoảng kinh tế 1929–1933 khiến Pháp tăng cường đàn áp bóc lột, nhưng **nguyên nhân chủ yếu quyết định nhất** là sự lãnh đạo kịp thời, thống nhất của **Đảng Cộng sản Việt Nam**.",
+                "**Mốc mở đầu:** Cuộc biểu tình ngày **1/5/1930** của công nhân **Bến Thủy** và nông dân 5 xã ven thành phố **Vinh**.",
+                "**Mục tiêu trực tiếp:** Chống đế quốc và phong kiến, đòi độc lập dân tộc và ruộng đất cho dân cày.",
+                "**Đỉnh cao Xô viết – Nghệ Tĩnh:** Thành lập chính quyền công – nông đầu tiên dưới hình thức **Xã bộ nông, Thôn bộ nông** (Nông hội đỏ lãnh đạo), tồn tại **4–5 tháng**; thực hiện nhiều cải cách tiến bộ (ban bố tự do dân chủ, chia ruộng công, giảm tô xóa nợ, dạy chữ Quốc ngữ, bài trừ mê tín).",
+                "**Ý nghĩa:** Là **Tổng diễn tập lần thứ nhất**, lần đầu tiên giải quyết vấn đề giành chính quyền bằng bạo lực và hình thành khối **liên minh công – nông**."
+              ],
+              "quotes": [],
+              "examTips": [
+                "**Bẫy nguyên nhân quyết định:** Khủng hoảng 1929–1933 và bóc lột của Pháp chỉ là điều kiện khách quan; nguyên nhân **quyết định nhất** bùng nổ cao trào 1930–1931 là **Sự lãnh đạo của Đảng Cộng sản Việt Nam**."
+              ]
+            },
+            {
+              "id": "t1_1.2.1_02",
+              "heading": "Luận cương chính trị (10/1930) và so sánh với Cương lĩnh (2/1930)",
+              "timeline": "Tháng 10/1930",
+              "keyPoints": [
+                "**Hội nghị TW lần thứ nhất (10/1930 tại Hương Cảng):** Do đồng chí **Trần Phú** chủ trì, đổi tên Đảng thành **Đảng Cộng sản Đông Dương**, bầu Trần Phú làm **Tổng Bí thư đầu tiên** (1930–1931) và thông qua **Luận cương chính trị**.",
+                "**Điểm GIỐNG NHAU với Cương lĩnh 2/1930:** Phương hướng chiến lược (tư sản dân quyền → bỏ qua tư bản tiến lên XHCN); mục tiêu chống đế quốc và phong kiến; phương pháp **bạo lực cách mạng**; giai cấp vô sản qua Đảng lãnh đạo; gắn với cách mạng vô sản thế giới.",
+                "**Điểm KHÁC NHAU (2 hạn chế lớn của Luận cương 10/1930):** (1) **Chưa coi trọng đúng mức vấn đề dân tộc** — không đặt chống đế quốc lên hàng đầu mà nặng về đấu tranh giai cấp, nhấn mạnh *“vấn đề thổ địa là cái cốt”*; (2) **Chưa đoàn kết rộng rãi** — chỉ coi công, nông là động lực chính, đánh giá phiến diện tiểu tư sản, tư sản dân tộc và địa chủ vừa và nhỏ."
+              ],
+              "quotes": [
+                "“Vấn đề thổ địa là cái cốt của cách mạng tư sản dân quyền” — Luận cương chính trị (10/1930)"
+              ],
+              "examTips": [
+                "**Mẹo nhớ câu so sánh (xuất hiện cực nhiều):** Giống nhau = **Phương hướng + Lãnh đạo + Bạo lực + Quốc tế**. Khác nhau = **Nhiệm vụ cách mạng (vị trí chống đế quốc vs thổ địa) + Lực lượng cách mạng**."
+              ]
+            },
+            {
+              "id": "t1_1.2.1_03",
+              "heading": "Khôi phục tổ chức Đảng và Đại hội lần thứ nhất tại Ma Cao",
+              "timeline": "27 – 31/3/1935",
+              "keyPoints": [
+                "**Địa điểm & lãnh đạo:** Họp từ **27 đến 31/3/1935** tại **Ma Cao (Trung Quốc)**; bầu đồng chí **Lê Hồng Phong** làm Tổng Bí thư (1935–1936) và cử đoàn đại biểu dự Đại hội VII Quốc tế Cộng sản.",
+                "**3 nhiệm vụ trọng tâm của Nghị quyết chính trị:** (1) Củng cố và phát triển Đảng; (2) Thu phục đông đảo quần chúng; (3) Lãnh đạo phong trào chống chiến tranh đế quốc.",
+                "**Ý nghĩa nổi bật nhất:** Đánh dấu thắng lợi căn bản của công cuộc **khôi phục hệ thống tổ chức Đảng và phong trào cách mạng quần chúng** sau khủng bố trắng."
+              ],
+              "quotes": [],
+              "examTips": [
+                "**Cảnh giác bẫy:** Đại hội I (3/1935) khôi phục tổ chức Đảng nhưng **chưa** khắc phục hạn chế của Luận cương 10/1930 và **chưa** kịp chuyển hướng sang Mặt trận Dân chủ (do họp trước Đại hội VII QTCS 7/1935)."
+              ]
+            }
+          ]
+        },
+        {
+          "sectionId": "1.2.2",
+          "sectionTitle": "Phong trào dân chủ 1936 - 1939",
+          "summary": "Đại hội VII Quốc tế Cộng sản (7/1935), Hội nghị Trung ương tháng 7/1936 tại Thượng Hải, văn kiện “Chung quanh vấn đề chiến sách mới” (10/1936) và các hình thức đấu tranh công khai (Tổng diễn tập lần 2).",
+          "topics": [
+            {
+              "id": "t1_1.2.2_01",
+              "heading": "Bối cảnh quốc tế và Đại hội VII Quốc tế Cộng sản",
+              "timeline": "1935 – 1936",
+              "keyPoints": [
+                "**Trục phát xít (Berlin – Roma – Tokyo):** Hình thành bởi 3 cường quốc phát xít **Đức – Ý – Nhật**.",
+                "**Đại hội VII Quốc tế Cộng sản (7/1935, Mátxcơva):** Đoàn Việt Nam do đồng chí **Lê Hồng Phong** dẫn đầu (có Nguyễn Thị Minh Khai); xác định kẻ thù nguy hiểm trước mắt là **chủ nghĩa phát xít**, nhiệm vụ là **dân chủ, hòa bình** và thành lập **Mặt trận Nhân dân**.",
+                "**Điều kiện khách quan trực tiếp ở thuộc địa:** **Chính phủ Mặt trận Nhân dân Pháp lên cầm quyền (6/1936)**, thả tù chính trị và nới lỏng một số quyền tự do dân chủ."
+              ],
+              "quotes": [],
+              "examTips": [
+                "**Bẫy trục phát xít:** Trục phát xít là **Đức – Ý – Nhật** (KHÔNG có Tây Ban Nha dù Tây Ban Nha có chế độ phát xít!).",
+                "**Bẫy điều kiện khách quan 1936–1939:** Chọn **Chính phủ Mặt trận Nhân dân Pháp lên nắm quyền**."
+              ]
+            },
+            {
+              "id": "t1_1.2.2_02",
+              "heading": "Hội nghị Trung ương tháng 7/1936 và văn kiện “Chung quanh vấn đề chiến sách mới” (10/1936)",
+              "timeline": "7/1936 – 10/1936",
+              "keyPoints": [
+                "**Hội nghị TW tháng 7/1936 (Thượng Hải – Trung Quốc, Lê Hồng Phong chủ trì):** Xác định **kẻ thù cụ thể trước mắt** là **bọn phản động thuộc địa và bè lũ tay sai**; **nhiệm vụ trước mắt** là chống phát xít, chống chiến tranh đế quốc, chống phản động thuộc địa và tay sai, đòi **tự do, dân chủ, cơm áo, hòa bình**.",
+                "**Mặt trận:** Thành lập **Mặt trận Thống nhất nhân dân phản đế Đông Dương** (năm 1938 đổi thành Mặt trận Dân chủ Đông Dương), tập hợp công nhân, nông dân, tiểu tư sản trí thức, tư sản dân tộc và địa chủ yêu nước.",
+                "**Phương pháp đấu tranh:** Kết hợp **công khai, hợp pháp và bán công khai, bán hợp pháp** (đòi dân sinh dân chủ, **đấu tranh nghị trường**, **đấu tranh báo chí** — KHÔNG có đấu tranh vũ trang giành chính quyền).",
+                "**Văn kiện “Chung quanh vấn đề chiến sách mới” (10/1936):** Bước phát triển lý luận quan trọng khi nhận thức lại quan hệ dân tộc và điền địa, bước đầu tháo gỡ sự máy móc của Luận cương 10/1930."
+              ],
+              "quotes": [
+                "“Cuộc giải phóng dân tộc không nhất định phải kết chặt với cuộc cách mạng điền địa...” — Văn kiện Chung quanh vấn đề chiến sách mới (10/1936)"
+              ],
+              "examTips": [
+                "**Bẫy tên Mặt trận cực dễ nhầm:** Tháng **7/1936** là Mặt trận Thống nhất **nhân dân** phản đế Đông Dương; còn tháng **11/1939** là Mặt trận Thống nhất **dân tộc** phản đế Đông Dương (khác nhau đúng 2 chữ *nhân dân* vs *dân tộc*!)."
+              ]
+            },
+            {
+              "id": "t1_1.2.2_03",
+              "heading": "Các phong trào đấu tranh công khai tiêu biểu (Tổng diễn tập lần 2)",
+              "timeline": "1936 – 1939",
+              "keyPoints": [
+                "**Phong trào Đông Dương Đại hội (1936):** Khâu đột phá mở màn — lập các Ủy ban hành động tổ chức nhân dân họp và ký vào các bản **“Dân nguyện”** gửi phái đoàn Quốc hội Pháp.",
+                "**Báo chí công khai:** **Báo Dân Chúng** (cơ quan ngôn luận của ĐCS Đông Dương lần đầu phát hành công khai tại Sài Gòn, 5.000–15.000 bản/ngày) và **Báo Tin Tức** (cơ quan ngôn luận Mặt trận Dân chủ Đông Dương).",
+                "**Đấu tranh nghị trường:** Đưa người của Mặt trận Dân chủ ra ứng cử để vạch trần địch và bênh vực quyền lợi nhân dân.",
+                "**Mít tinh lịch sử ngày 1/5/1938:** Hơn 2,5 vạn người tại **Khu Đấu Xảo (Hà Nội)** kỷ niệm ngày Quốc tế Lao động.",
+                "**Ý nghĩa:** Là cuộc **Tổng diễn tập lần thứ hai** chuẩn bị cho Cách mạng Tháng Tám."
+              ],
+              "quotes": [],
+              "examTips": [
+                "**Câu phủ định hay ra:** Hình thức đấu tranh **KHÔNG xuất hiện** giai đoạn 1936–1939 là **Đấu tranh vũ trang giành chính quyền**."
+              ]
+            }
+          ]
+        },
+        {
+          "sectionId": "1.2.3",
+          "sectionTitle": "Chủ trương đấu tranh từ năm 1939 đến năm 1945",
+          "summary": "Quá trình chuyển hướng chiến lược (HNTW 6, 7, 8), Mặt trận Việt Minh, Đội VNTTGPQ, Chỉ thị Nhật – Pháp bắn nhau (12/3/1945), Tổng khởi nghĩa Tháng Tám 1945, nguyên nhân thắng lợi và bài học kinh nghiệm.",
+          "topics": [
+            {
+              "id": "t1_1.2.3_01",
+              "heading": "Chuyển hướng chỉ đạo chiến lược qua HNTW 6 (11/1939) và HNTW 8 (5/1941)",
+              "timeline": "9/1939 – 5/1941",
+              "keyPoints": [
+                "**Bối cảnh:** Chiến tranh thế giới thứ hai bùng nổ (9/1939); tháng **9/1940 Nhật vào Đông Dương** bắt tay với Pháp cùng cai trị (chính sách thu gom lương thực, nhổ lúa trồng đay gây nạn đói hơn **2 triệu người chết** cuối 1944 – đầu 1945).",
+                "**Hội nghị TW 6 (11/1939, Bà Điểm – Hóc Môn, Nguyễn Văn Cừ chủ trì):** Mở đầu chuyển hướng chiến lược — **tạm gác khẩu hiệu “cách mạng ruộng đất”**, lập **Mặt trận Thống nhất dân tộc phản đế Đông Dương**, chuyển từ công khai sang **bí mật, bất hợp pháp**.",
+                "**Các cuộc đấu tranh mở đầu thời kỳ mới:** **Khởi nghĩa Bắc Sơn (9/1940)** (để lại bài học khởi nghĩa vũ trang, chọn thời cơ và lập đội du kích Bắc Sơn) và **Khởi nghĩa Nam Kỳ (11/1940)** (lần đầu xuất hiện **Quốc kỳ cờ đỏ sao vàng** do đồng chí **Nguyễn Hữu Tiến** vẽ).",
+                "**Hội nghị TW 8 (5/1941, Pác Bó – Cao Bằng, Nguyễn Ái Quốc chủ trì):** **Hoàn chỉnh** chuyển hướng chiến lược, **khắc phục hoàn toàn hạn chế của Luận cương 10/1930**: (1) Đưa nhiệm vụ **giải phóng dân tộc lên hàng đầu**; (2) Thành lập **Mặt trận Việt Minh (19/5/1941)** (công bố **10 chính sách ngày 25/10/1941**), đổi các hội phản đế thành **Hội Cứu quốc**; (3) Quyết định **xúc tiến chuẩn bị khởi nghĩa vũ trang**."
+              ],
+              "quotes": [
+                "“Làm cho nước Việt Nam được hoàn toàn độc lập, dân Việt Nam được sung sướng, tự do” — Mục tiêu Mặt trận Việt Minh (1941)"
+              ],
+              "examTips": [
+                "**Bẫy cực hay thi:** HNTW **11/1939** là *bước đầu khắc phục*, còn văn kiện **khắc phục hoàn toàn** hạn chế của Luận cương 10/1930 là **Nghị quyết Hội nghị Trung ương 8 (5/1941)**!"
+              ]
+            },
+            {
+              "id": "t1_1.2.3_02",
+              "heading": "Chuẩn bị lực lượng vũ trang và Đội Việt Nam Tuyên truyền Giải phóng quân",
+              "timeline": "10/1944 – 22/12/1944",
+              "keyPoints": [
+                "**Thư gửi đồng bào toàn quốc (10/1944):** Chủ tịch Hồ Chí Minh dự báo sắc bén thời cơ giải phóng dân tộc chỉ trong **1 năm hoặc 1 năm rưỡi nữa**.",
+                "**Đội Việt Nam Tuyên truyền Giải phóng quân (22/12/1944):** Thành lập tại Cao Bằng, là **đội quân chủ lực đầu tiên của Mặt trận Việt Minh**, gồm **34 đội viên** (**5 người Kinh, 29 người dân tộc thiểu số**), do đồng chí **Võ Nguyên Giáp** trực tiếp chỉ huy.",
+                "**Tư tưởng chỉ đạo trong Chỉ thị thành lập (12/1944):** Nguyên tắc **“chính trị trọng hơn quân sự”**; chiến thuật du kích **“bí mật, nhanh chóng, tích cực, nay đông, mai tây, lai vô ảnh, khứ vô tung”**."
+              ],
+              "quotes": [
+                "“Cơ hội cho dân tộc ta giải phóng chỉ trong một năm hoặc một năm rưỡi nữa. Thời gian gấp. Ta phải làm cho nhanh” — Thư Hồ Chí Minh gửi đồng bào toàn quốc (10/1944)",
+                "“Đội Việt Nam Tuyên truyền Giải phóng quân nghĩa là chính trị trọng hơn quân sự” — Chỉ thị Hồ Chí Minh (12/1944)"
+              ],
+              "examTips": [
+                "**Nhớ số liệu dễ bị bẫy:** 34 đội viên gồm **5 người Kinh + 29 người dân tộc thiểu số** (đề hay đảo ngược thành 29 Kinh + 5 DTTS!)."
+              ]
+            },
+            {
+              "id": "t1_1.2.3_03",
+              "heading": "Đảo chính Nhật – Pháp (9/3/1945) và Cao trào kháng Nhật cứu nước",
+              "timeline": "9/3/1945 – 8/1945",
+              "keyPoints": [
+                "**Nguyên nhân Nhật đảo chính Pháp (đêm 9/3/1945):** Để trừ hậu họa khi quân Đồng minh vào Đông Dương, Pháp sẽ dựa vào Đồng minh đánh úp sau lưng Nhật.",
+                "**Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta” (12/3/1945):** Ban Thường vụ TW Đảng họp tại **làng Đình Bảng (Từ Sơn, Bắc Ninh)** (9–12/3/1945) xác định: điều kiện tổng khởi nghĩa **chưa chín muồi**; kẻ thù cụ thể trước mắt là **phát xít Nhật**; thay khẩu hiệu thành **“Đánh đuổi phát xít Nhật”**.",
+                "**Phương châm & khẩu hiệu quần chúng:** Phát động **chiến tranh du kích cục bộ**, giải phóng từng vùng ở trung du và rừng núi Bắc Kỳ; khẩu hiệu kinh tế – xã hội lôi cuốn hàng triệu người là **“Phá kho thóc Nhật, giải quyết nạn đói”**."
+              ],
+              "quotes": [
+                "“Đánh đuổi phát xít Nhật” & “Phá kho thóc Nhật, giải quyết nạn đói” — Cao trào kháng Nhật cứu nước (1945)"
+              ],
+              "examTips": [
+                "**Bẫy ngày:** Nhật đảo chính Pháp ngày **9/3/1945**, còn Chỉ thị *“Nhật – Pháp bắn nhau và hành động của chúng ta”* ban hành ngày **12/3/1945** (tại Đình Bảng, Bắc Ninh)."
+              ]
+            },
+            {
+              "id": "t1_1.2.3_04",
+              "heading": "Tổng khởi nghĩa Cách mạng Tháng Tám, nguyên nhân thắng lợi và bài học kinh nghiệm",
+              "timeline": "12/8/1945 – 2/9/1945",
+              "keyPoints": [
+                "**Thời cơ khách quan “ngàn năm có một”:** Đức đầu hàng (9/5/1945), Mỹ ném bom nguyên tử xuống Hiroshima (6/8) và Nagasaki (9/8), **Nhật hoàng Hirohito tuyên bố đầu hàng Đồng minh (14/8/1945)**.",
+                "**Chuỗi quyết định phát lệnh Tổng khởi nghĩa:** **12/8/1945** (Ủy ban lâm thời khu giải phóng hạ lệnh); **13/8/1945** (thành lập **Ủy ban Khởi nghĩa toàn quốc**, ra Quân lệnh số 1); **14–15/8/1945** (**Hội nghị toàn quốc của Đảng tại Tân Trào** phát lệnh Tổng khởi nghĩa); **16–17/8/1945** (**Quốc dân Đại hội Tân Trào** tán thành Tổng khởi nghĩa, thông qua 10 chính sách Việt Minh — chính sách đối ngoại là thân thiện với Đồng minh và các dân tộc nhược tiểu — bầu Ủy ban Dân tộc giải phóng do Hồ Chí Minh làm Chủ tịch).",
+                "**Diễn biến & thắng lợi:** Toàn thắng cả nước chỉ trong **15 ngày (14 – 28/8/1945)**; ngày **30/8/1945** vua **Bảo Đại thoái vị** tại Ngọ Môn (Huế); ngày **2/9/1945** Bác Hồ đọc **Tuyên ngôn Độc lập**, lập ra **Nhà nước dân chủ nhân dân đầu tiên ở Đông Nam Á** (sau đó xác định 3 nhiệm vụ cấp bách: **diệt giặc đói, giặc dốt, giặc ngoại xâm**).",
+                "**Ý nghĩa quốc tế điển hình:** Lần đầu tiên một cuộc cách mạng giải phóng dân tộc theo **con đường cách mạng vô sản** thắng lợi ở một nước thuộc địa.",
+                "**Nguyên nhân & bài học:** **Nguyên nhân quyết định nhất** là **sự lãnh đạo của Đảng Cộng sản Đông Dương** (kết quả 15 năm chuẩn bị qua 2 cuộc tổng diễn tập); yếu tố giúp thắng nhanh, ít đổ máu là **thời cơ khách quan thuận lợi**. **Bài học hàng đầu:** Giương cao ngọn cờ độc lập dân tộc, kết hợp đúng đắn chống đế quốc và chống phong kiến; nắm vững nghệ thuật khởi nghĩa và chớp thời cơ."
+              ],
+              "quotes": [
+                "“Phản đối xâm lược! Hoàn toàn độc lập! Chính quyền nhân dân!” — Khẩu hiệu Hội nghị toàn quốc Tân Trào (14–15/8/1945)",
+                "“Giờ quyết định cho vận mệnh của dân tộc đã đến, toàn quốc đồng bào hãy đứng dậy đem sức ta mà giải phóng cho ta...” — Thư kêu gọi Tổng khởi nghĩa của Hồ Chí Minh (8/1945)"
+              ],
+              "examTips": [
+                "**Phân biệt 2 câu hay bẫy nhất:** (1) *Nguyên nhân quyết định nhất* của CMT8 = **Sự lãnh đạo của Đảng Cộng sản Đông Dương**; (2) *Yếu tố trực tiếp làm CMT8 nổ ra nhanh chóng, ít đổ máu* = **Thời cơ khách quan thuận lợi** (Nhật đầu hàng Đồng minh)."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

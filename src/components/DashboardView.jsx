@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  BookMarked,
   BookOpen,
   ClipboardCheck,
   AlertTriangle,
@@ -12,6 +13,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { allQuestions, CHAPTER_INFO, questionsByChapter } from '../data';
+import { allTheoryChapters, allTheorySections } from '../data/theory';
 import { formatDateTime, formatDuration, getScoreRating } from '../utils/quizUtils';
 
 const ACCENT_STYLES = {
@@ -33,12 +35,21 @@ export default function DashboardView({
   progress,
   onNavigate,
   onStartQuickChapter,
+  onStartQuickTheory,
   onDeleteExamHistory,
   onResetAllProgress,
 }) {
   const totalBank = allQuestions.length;
   const completedCount = allQuestions.filter((q) => Boolean(progress.completed[q.id])).length;
   const overallPercent = totalBank > 0 ? Math.round((completedCount / totalBank) * 100) : 0;
+
+  const masteredTheorySet = new Set(progress.masteredTheorySections || []);
+  const totalTheorySections = allTheorySections.length;
+  const masteredTheoryCount = allTheorySections.filter((s) =>
+    masteredTheorySet.has(s.sectionId)
+  ).length;
+  const overallTheoryPercent =
+    totalTheorySections > 0 ? Math.round((masteredTheoryCount / totalTheorySections) * 100) : 0;
 
   const wrongIds = Object.keys(progress.wrongBank).filter((id) =>
     allQuestions.some((q) => q.id === id)
@@ -83,8 +94,16 @@ export default function DashboardView({
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => onNavigate('practice')}
+              onClick={() => onNavigate('theory')}
               className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-rose-800 shadow-sm transition hover:bg-amber-50"
+            >
+              <BookMarked className="h-4 w-4" />
+              Học Lý thuyết trọng tâm
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('practice')}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-white/15 px-4 py-3 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/25"
             >
               <BookOpen className="h-4 w-4" />
               Luyện theo Chương
@@ -92,7 +111,7 @@ export default function DashboardView({
             <button
               type="button"
               onClick={() => onNavigate('exam')}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20"
             >
               <ClipboardCheck className="h-4 w-4" />
               Thi thử thực chiến
@@ -101,12 +120,31 @@ export default function DashboardView({
         </div>
       </section>
 
-      {/* 4 KPI Cards */}
-      <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {/* 5 KPI Cards */}
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
+        <button
+          type="button"
+          onClick={() => onNavigate('theory')}
+          className="rounded-2xl border border-stone-200 bg-white p-4 text-left shadow-xs transition hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-800 sm:p-5"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-stone-500 dark:text-slate-400">
+              Lý thuyết đã thuộc
+            </span>
+            <BookMarked className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+          </div>
+          <div className="mt-2 text-2xl font-extrabold text-indigo-700 dark:text-indigo-400">
+            {overallTheoryPercent}%
+          </div>
+          <div className="mt-1 text-xs text-stone-500 dark:text-slate-400">
+            Đã thuộc {masteredTheoryCount} / {totalTheorySections} mục
+          </div>
+        </button>
+
         <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-stone-500 dark:text-slate-400">
-              Tiến độ hoàn thành
+              Tiến độ trắc nghiệm
             </span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           </div>
@@ -194,6 +232,14 @@ export default function DashboardView({
             const pct = list.length > 0 ? Math.round((done / list.length) * 100) : 0;
             const style = ACCENT_STYLES[chap.accent] || ACCENT_STYLES.rose;
 
+            const theoryChap = allTheoryChapters.find((t) => t.chapter === chap.chapter);
+            const theorySecs = theoryChap
+              ? theoryChap.majorSections.flatMap((m) => m.sections)
+              : [];
+            const theoryDone = theorySecs.filter((s) => masteredTheorySet.has(s.sectionId)).length;
+            const theoryPct =
+              theorySecs.length > 0 ? Math.round((theoryDone / theorySecs.length) * 100) : 0;
+
             return (
               <div
                 key={chap.chapter}
@@ -204,38 +250,67 @@ export default function DashboardView({
                     <span className={`rounded-lg px-2.5 py-1 text-xs font-bold ${style.badge}`}>
                       Chương {chap.chapter} ({chap.period})
                     </span>
-                    <span className="text-sm font-extrabold text-stone-900 dark:text-white">
-                      {pct}%
+                    <span className="text-xs font-bold text-stone-500 dark:text-slate-400">
+                      {theorySecs.length} mục • {list.length} câu
                     </span>
                   </div>
                   <h3 className="mt-2.5 line-clamp-2 text-sm font-bold text-stone-800 dark:text-slate-100">
                     {chap.title.replace(/^Chương \d+:\s*/, '')}
                   </h3>
 
-                  <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-stone-200 dark:bg-slate-700">
-                    <div
-                      className={`h-full rounded-full bg-gradient-to-r transition-all duration-500 ${style.bar}`}
-                      style={{ width: `${pct}%` }}
-                    />
+                  {/* Thanh tiến độ Lý thuyết */}
+                  <div className="mt-3.5">
+                    <div className="flex items-center justify-between text-[11px] font-semibold">
+                      <span className="text-indigo-700 dark:text-indigo-300">
+                        Lý thuyết đã thuộc ({theoryDone}/{theorySecs.length} mục)
+                      </span>
+                      <span className="font-bold text-indigo-700 dark:text-indigo-300">
+                        {theoryPct}%
+                      </span>
+                    </div>
+                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-stone-200 dark:bg-slate-700">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-sky-500 transition-all duration-500"
+                        style={{ width: `${theoryPct}%` }}
+                      />
+                    </div>
                   </div>
-                  <div className="mt-2 flex items-center justify-between text-xs text-stone-500 dark:text-slate-400">
-                    <span>
-                      Đã làm: <strong>{done}/{list.length}</strong> câu
-                    </span>
-                    <span>
-                      Đúng gần nhất: <strong>{correctLast}</strong>
-                    </span>
+
+                  {/* Thanh tiến độ Trắc nghiệm */}
+                  <div className="mt-3">
+                    <div className="flex items-center justify-between text-[11px] font-semibold">
+                      <span className="text-stone-600 dark:text-slate-300">
+                        Trắc nghiệm ({done}/{list.length} câu • Đúng: {correctLast})
+                      </span>
+                      <span className="font-bold text-stone-900 dark:text-white">{pct}%</span>
+                    </div>
+                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-stone-200 dark:bg-slate-700">
+                      <div
+                        className={`h-full rounded-full bg-gradient-to-r transition-all duration-500 ${style.bar}`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onStartQuickChapter(chap.chapter)}
-                  className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-stone-700 transition hover:border-rose-300 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-rose-700 dark:hover:text-rose-300"
-                >
-                  Luyện Chương {chap.chapter}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
+                <div className="mt-4 grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onStartQuickTheory(chap.chapter)}
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50/70 px-2.5 py-2 text-xs font-bold text-indigo-800 transition hover:bg-indigo-100 dark:border-indigo-900/70 dark:bg-indigo-950/40 dark:text-indigo-300 dark:hover:bg-indigo-950/70"
+                  >
+                    <BookMarked className="h-3.5 w-3.5" />
+                    Lý thuyết
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onStartQuickChapter(chap.chapter)}
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-stone-200 bg-white px-2.5 py-2 text-xs font-bold text-stone-700 transition hover:border-rose-300 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-rose-700 dark:hover:text-rose-300"
+                  >
+                    Luyện câu
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
             );
           })}
@@ -251,7 +326,10 @@ export default function DashboardView({
               Lịch sử thi thử gần đây
             </h2>
           </div>
-          {(completedCount > 0 || progress.examHistory.length > 0 || wrongIds.length > 0) && (
+          {(completedCount > 0 ||
+            masteredTheoryCount > 0 ||
+            progress.examHistory.length > 0 ||
+            wrongIds.length > 0) && (
             <button
               type="button"
               onClick={handleResetConfirm}

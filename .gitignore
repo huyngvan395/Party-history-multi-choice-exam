@@ -18,3 +18,6 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+
+# Heavy reference PDFs (avoid bloating repository)
+docs/*.pdf

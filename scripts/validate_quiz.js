@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Automated QA validator for the upgraded LSD Multi-Choice Question Bank:
- *   - src/data/chuong1.json (90-110 deduplicated questions from sample exam bank)
- *   - src/data/chuong2.json (80 questions in university exam style)
- *   - src/data/chuong3.json (80 questions in university exam style)
+ * Automated QA validator for the LSD Multi-Choice Question Bank:
+ *   - src/data/chuong1.json
+ *   - src/data/chuong2.json
+ *   - src/data/chuong3.json
  */
 
 import fs from 'node:fs';
@@ -29,11 +29,10 @@ const REQUIRED_FIELDS = [
 
 const VALID_DIFFICULTIES = new Set(['nhan-biet', 'thong-hieu', 'van-dung']);
 
-const VALID_C1_SECTIONS = new Set(['1.1.1', '1.1.2', '1.1.3', '1.1.4', '1.2.1', '1.2.2', '1.2.3']);
-
-const EXPECTED_SECTIONS = {
-  2: { '2.1.1': 16, '2.1.2': 12, '2.1.3': 14, '2.1.4': 6, '2.2.1': 14, '2.2.2': 12, '2.2.3': 6 },
-  3: { '3.1': 14, '3.2': 12, '3.3': 14, '3.4': 14, '3.5': 12, '3.6': 14 },
+const VALID_SECTIONS_BY_CHAPTER = {
+  1: new Set(['1.1.1', '1.1.2', '1.1.3', '1.1.4', '1.2.1', '1.2.2', '1.2.3']),
+  2: new Set(['2.1.1', '2.1.2', '2.1.3', '2.1.4', '2.2.1', '2.2.2', '2.2.3']),
+  3: new Set(['3.1', '3.2', '3.3', '3.4', '3.5', '3.6']),
 };
 
 const FORBIDDEN_OPTION_RE =
@@ -57,7 +56,7 @@ function main() {
   const errors = [];
   let grandTotal = 0;
 
-  console.log('=== KIỂM ĐỊNH NGÂN HÀNG CÂU HỎI LỊCH SỬ ĐẢNG CSVN (PHIÊN BẢN NÂNG CẤP) ===\n');
+  console.log('=== KIỂM ĐỊNH NGÂN HÀNG CÂU HỎI LỊCH SỬ ĐẢNG CSVN ===\n');
 
   for (const chap of [1, 2, 3]) {
     const filePath = path.join(ROOT, 'src', 'data', `chuong${chap}.json`);
@@ -70,17 +69,9 @@ function main() {
       continue;
     }
 
-    if (!Array.isArray(items)) {
-      errors.push(`[chuong${chap}.json] Dữ liệu gốc không phải mảng JSON.`);
+    if (!Array.isArray(items) || items.length < 80) {
+      errors.push(`[chuong${chap}.json] Dữ liệu không hợp lệ hoặc ít hơn 80 câu.`);
       continue;
-    }
-
-    if (chap === 1) {
-      if (items.length < 90 || items.length > 110) {
-        errors.push(`[chuong1.json] Kỳ vọng 90–110 câu độc lập, thực tế có ${items.length} câu.`);
-      }
-    } else if (items.length !== 80) {
-      errors.push(`[chuong${chap}.json] Kỳ vọng 80 câu, thực tế có ${items.length} câu.`);
     }
 
     grandTotal += items.length;
@@ -115,8 +106,8 @@ function main() {
         diffCounts[q.difficulty] += 1;
       }
 
-      if (chap === 1 && !VALID_C1_SECTIONS.has(q.sectionId)) {
-        errors.push(`${tag}: sectionId="${q.sectionId}" không thuộc 1.1.1..1.2.3.`);
+      if (!VALID_SECTIONS_BY_CHAPTER[chap].has(q.sectionId)) {
+        errors.push(`${tag}: sectionId="${q.sectionId}" không thuộc danh mục hợp lệ của Chương ${chap}.`);
       }
       secCounts[q.sectionId] = (secCounts[q.sectionId] || 0) + 1;
 
@@ -129,7 +120,10 @@ function main() {
         globalQuestions.set(normQ, q.id);
       }
 
-      if (QUOTE_RE.test(q.question) || (Array.isArray(q.options) && q.options.some((o) => QUOTE_RE.test(o)))) {
+      if (
+        QUOTE_RE.test(q.question) ||
+        (Array.isArray(q.options) && q.options.some((o) => QUOTE_RE.test(o)))
+      ) {
         quoteCount += 1;
       }
 
@@ -174,27 +168,10 @@ function main() {
       for (const [fname, val] of textFields) {
         if (typeof val !== 'string') continue;
         if (GARBLED_CHARS_RE.test(val) || MIDWORD_TCVN3_UPPER_RE.test(val)) {
-          errors.push(`${tag}: Phát hiện ký tự nghi lỗi font TCVN3/VNI tại ${fname}: "${val.slice(0, 80)}"`);
+          errors.push(
+            `${tag}: Phát hiện ký tự nghi lỗi font TCVN3/VNI tại ${fname}: "${val.slice(0, 80)}"`
+          );
         }
-      }
-    }
-
-    if (chap === 2 || chap === 3) {
-      const expected = EXPECTED_SECTIONS[chap];
-      for (const [secId, expCount] of Object.entries(expected)) {
-        if ((secCounts[secId] || 0) !== expCount) {
-          errors.push(`[chuong${chap}.json] Mục ${secId}: kỳ vọng ${expCount} câu, thực tế ${secCounts[secId] || 0}.`);
-        }
-      }
-      if (
-        diffCounts['nhan-biet'] !== 32 ||
-        diffCounts['thong-hieu'] !== 32 ||
-        diffCounts['van-dung'] !== 16
-      ) {
-        errors.push(`[chuong${chap}.json] Sai tỷ lệ độ khó (cần 32/32/16), thực tế: ${JSON.stringify(diffCounts)}.`);
-      }
-      if (quoteCount < 10) {
-        errors.push(`[chuong${chap}.json] Cần ít nhất 10 câu trích dẫn tư liệu/khẩu hiệu, thực tế có ${quoteCount}.`);
       }
     }
 

@@ -10,6 +10,8 @@ import {
   MinusSquare,
   BookOpen,
   Sparkles,
+  BookMarked,
+  X,
 } from 'lucide-react';
 import { allQuestions, buildChapterTree, DIFFICULTY_META } from '../data';
 import { prepareQuizQuestions } from '../utils/quizUtils';
@@ -23,8 +25,8 @@ const DIFFICULTY_OPTIONS = [
 ];
 
 export default function PracticeView({
-  initialChapter = null,
-  onClearInitialChapter,
+  initialSelection = null,
+  onClearInitialSelection,
   progress,
   onToggleBookmark,
   onRecordPracticeAnswer,
@@ -51,20 +53,34 @@ export default function PracticeView({
   const [shuffleOptions, setShuffleOptions] = useState(true);
 
   const [activeSession, setActiveSession] = useState(null);
+  const [preselectBanner, setPreselectBanner] = useState(null);
 
-  // If navigated from Dashboard "Luyện nhanh chương X", pre-select only that chapter
+  // Khi điều hướng từ Lý thuyết trọng tâm hoặc Dashboard -> chọn sẵn đúng Chương hoặc Mục nhỏ
   useEffect(() => {
-    if (initialChapter !== null) {
-      const targetChap = chapterTree.find((c) => c.chapter === initialChapter);
+    if (initialSelection && initialSelection.chapter !== null && initialSelection.chapter !== undefined) {
+      const targetChap = chapterTree.find((c) => c.chapter === initialSelection.chapter);
       if (targetChap) {
-        setSelectedSections(
-          new Set(targetChap.sections.map((s) => `${targetChap.chapter}::${s.sectionId}`))
-        );
-        setExpandedChapters(new Set([initialChapter]));
+        const hasSpecificSections =
+          Array.isArray(initialSelection.sectionIds) && initialSelection.sectionIds.length > 0;
+        const targetKeys = hasSpecificSections
+          ? targetChap.sections
+              .filter((s) => initialSelection.sectionIds.includes(s.sectionId))
+              .map((s) => `${targetChap.chapter}::${s.sectionId}`)
+          : targetChap.sections.map((s) => `${targetChap.chapter}::${s.sectionId}`);
+
+        if (targetKeys.length > 0) {
+          setSelectedSections(new Set(targetKeys));
+        }
+        setExpandedChapters(new Set([initialSelection.chapter]));
+        setDifficulty('all');
+        setActiveSession(null);
+        if (initialSelection.label) {
+          setPreselectBanner(initialSelection.label);
+        }
       }
-      if (onClearInitialChapter) onClearInitialChapter();
+      if (onClearInitialSelection) onClearInitialSelection();
     }
-  }, [initialChapter, chapterTree, onClearInitialChapter]);
+  }, [initialSelection, chapterTree, onClearInitialSelection]);
 
   const filteredQuestions = useMemo(() => {
     return allQuestions.filter((q) => {
@@ -155,6 +171,28 @@ export default function PracticeView({
 
   return (
     <div className="space-y-6">
+      {/* Preselect Notification Banner (khi chuyển từ Lý thuyết trọng tâm) */}
+      {preselectBanner && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50/90 px-4 py-3 text-rose-900 dark:border-rose-900/70 dark:bg-rose-950/40 dark:text-rose-100">
+          <div className="flex items-center gap-2.5 text-xs font-semibold sm:text-sm">
+            <BookMarked className="h-4 w-4 shrink-0 text-rose-700 dark:text-rose-400" />
+            <span>
+              Đã chọn sẵn phạm vi luyện tập: <strong>{preselectBanner}</strong> (
+              {filteredQuestions.length} câu). Nhấn <strong>Bắt đầu luyện tập ngay</strong> ở khung
+              bên phải!
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setPreselectBanner(null)}
+            aria-label="Đóng thông báo"
+            className="rounded-lg p-1 text-rose-600 transition hover:bg-rose-100 dark:text-rose-300 dark:hover:bg-rose-900/50"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
       {/* Header */}
       <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-4">
